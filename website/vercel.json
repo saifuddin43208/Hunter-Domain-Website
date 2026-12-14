@@ -1,0 +1,14 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "http://78.154.103.37:14725/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "http://78.154.103.37:14725/health"
+    }
+  ]
+}
