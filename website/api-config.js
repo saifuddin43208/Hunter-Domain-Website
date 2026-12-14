@@ -2,4 +2,4 @@
    Set this to the public base URL of the Discord bot HTTP service.
    Example: window.HD_API_BASE = "https://your-bot-host.example.com";
    Do not add /domain here. Leave empty until the bot has a public HTTPS URL. */
-window.HD_API_BASE = "78.154.103.37:14725";
+window.HD_API_BASE = "";
