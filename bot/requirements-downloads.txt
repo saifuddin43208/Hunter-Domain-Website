@@ -1,1 +1,0 @@
-# No extra package required: Downloads uses aiohttp from requirements.txt and the Gofile HTTP API.
