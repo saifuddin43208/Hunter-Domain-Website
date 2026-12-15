@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/domain/downloads",
+      "destination": "http://78.154.103.37:14725/domain/downloads"
+    },
+    {
+      "source": "/domain/downloads/:download_id/:asset_kind",
+      "destination": "http://78.154.103.37:14725/domain/downloads/:download_id/:asset_kind"
+    },
+    {
+      "source": "/domain/:path*",
+      "destination": "http://78.154.103.37:14725/domain/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "http://78.154.103.37:14725/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "http://78.154.103.37:14725/health"
+    }
+  ]
+}
