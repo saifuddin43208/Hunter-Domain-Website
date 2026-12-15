@@ -11,6 +11,7 @@ from discord.ext import tasks
 import io
 from typing import Optional, Literal
 import docs_core
+import downloads_feature
 
 # Explicitly allow the production website and the Vercel Git-main deployment.
 # Add any additional trusted frontend origins through DOMAIN_ORIGINS in the bot's .env.
@@ -49,6 +50,7 @@ def init(bot, db, guild_id, tree, require_owner):
           expires_at REAL NOT NULL);
         ''')
     docs_core.init(db)
+    downloads_feature.init(db, _admin_id, _admin_error)
     g = app_commands.Group(name='domain', description='Manage the Hunter Domain website (owner only)')
 
     @g.command(name='admin-code', description='Generate a private, one-time website admin login code')
@@ -92,5 +94,3 @@ def init(bot, db, guild_id, tree, require_owner):
         await i.response.send_message('\n'.join(f'`{r["id"]}` {r["name"]} - {r["url"]}' for r in rows) or 'No links.', ephemeral=True)
 
     @g.command(name='review-remove', description='Remove a website review by ID')
-    async def review_remove(i: discord.Interaction, review_id: int):
-        if not await require_owner(i): return
