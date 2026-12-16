@@ -1,0 +1,9 @@
+{
+  "name": "hunter-domain-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static Hunter Domain website and Vercel configuration",
+  "dependencies": {
+    "@vercel/config": "0.16.0"
+  }
+}

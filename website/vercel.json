@@ -1,0 +1,69 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/sign-in",
+      "destination": "/sign-in.html"
+    },
+    {
+      "source": "/home/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/home/admin/:path*",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/home",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/reviews",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/statistics",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/statistics/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/downloads",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/links",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/documentation",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/documentation/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/domain/:path*",
+      "destination": "/api/proxy?path=domain/:path*"
+    },
+    {
+      "source": "/api/((?!proxy(?:/|$)).*)",
+      "destination": "/api/proxy?path=api/$1"
+    },
+    {
+      "source": "/health",
+      "destination": "/api/proxy?path=health"
+    }
+  ]
+}
