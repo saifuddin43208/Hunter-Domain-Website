@@ -1,0 +1,2 @@
+# GitHub storage uses aiohttp already installed by requirements.txt.
+# No boto3, Cloudflare R2, or additional package is required.
