@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Sign In · Hunter Domain</title>
+<link rel="icon" type="image/webp" href="/assets/hunter-domain-logo.webp">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0b0b0b;--text:#ededed;--muted:#8d8d8d;--line:#2a2a2a;--accent:#fff;--accent-ink:#000;--font:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{min-height:100%;font-size:100%;background:var(--bg)}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.2px);background-size:24px 24px;color:var(--text);font:400 .94rem/1.55 var(--font)}
+a{color:var(--text)}button,input{font:inherit}.auth-card{width:min(100%,440px);padding:30px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 18px 60px rgba(0,0,0,.35);text-align:center}.logo{display:block;width:84px;height:84px;object-fit:contain;margin:0 auto 14px}h1{font-size:1.35rem;margin:0 0 22px;font-weight:650}h2{font-size:1.05rem;margin:0 0 8px}.sub{color:var(--muted);font-size:.84rem;margin:0 0 20px}.field{text-align:left;margin:16px 0 10px}.field label{display:block;color:var(--muted);font-size:.82rem;margin:10px 0 5px}.field input{width:100%;min-height:44px;padding:10px 12px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:7px;outline:none}.field input:focus{border-color:var(--text)}.btn{display:block;width:100%;min-height:44px;margin-top:9px;padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);cursor:pointer}.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.btn:disabled{opacity:.55;cursor:wait}.link{display:inline-block;margin-top:14px;color:var(--muted);font-size:.82rem;text-decoration:none}.link:hover{color:var(--text);text-decoration:underline}.msg{display:block;min-height:1.6em;margin-top:13px;color:var(--muted);font-size:.81rem}.msg.err{color:#e28e8e}.back-home{position:fixed;top:20px;left:22px;color:var(--muted);font-size:.82rem;text-decoration:none}.back-home:hover{color:var(--text)}[hidden]{display:none!important}@media(max-width:480px){.auth-card{padding:24px 18px}.back-home{top:12px;left:14px}}
+</style>
+</head>
+<body>
+<a class="back-home" href="/">← Back to Hunter Domain</a>
+<main class="auth-card">
+  <img class="logo" src="/assets/hunter-domain-logo.webp" alt="Hunter Domain logo">
+  <h1>Hunter Domain</h1>
+  <section id="discordPanel">
+    <h2>Sign-In</h2>
+    <p class="sub">Continue with Discord to access your Hunter Domain account.</p>
+    <button class="btn primary" id="discordLogin" type="button">Continue With Discord</button>
+    <small class="msg" id="discordMsg" role="status"></small>
+  </section>
+  <section id="passwordPanel" hidden>
+    <h2 id="passwordHeading">Sign-In</h2>
+    <p class="sub" id="passwordIntro">Enter your Hunter Domain password to continue.</p>
+    <div class="field">
+      <label for="newPassword">Password</label>
+      <input id="newPassword" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="At least 12 characters">
+      <div id="confirmPasswordWrap" hidden><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Retype your password"></div>
+    </div>
+    <button class="btn primary" id="passwordSubmit" type="button">Sign In</button>
+    <button class="btn" id="forgotLink" type="button" hidden>Forgot password?</button>
+    <a class="link" href="/">Return to Hunter Domain</a>
+    <small class="msg" id="passwordMsg" role="status"></small>
+  </section>
+  <section id="forgotPanel" hidden>
+    <h2>Reset Password</h2>
+    <p class="sub">Request a code and the Hunter Domain bot will send it to your Discord DMs. The code expires after 30 seconds.</p>
+    <button class="btn" id="sendCode" type="button">Send Code to Discord</button>
+    <div class="field" id="resetFields" hidden>
+      <label for="resetCode">6-digit code</label>
+      <input id="resetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000">
+      <label for="resetPassword">New password</label>
+      <input id="resetPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="At least 12 characters">
+      <label for="resetConfirm">Confirm new password</label>
+      <input id="resetConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Retype your password">
+      <button class="btn primary" id="resetSubmit" type="button">Reset Password</button>
+    </div>
+    <button class="btn" id="forgotBack" type="button">Back to Sign-In</button>
+    <small class="msg" id="forgotMsg" role="status"></small>
+  </section>
+</main>
+<script src="api-config.js"></script>
+<script>
+(function(){
+  var API=window.HD_API_BASE?window.HD_API_BASE.replace(/\/+$/,"")+"/domain":"";
+  var $=function(id){return document.getElementById(id)};
+  var pending=null,requestSent=false;
+  function message(id,text,bad){var n=$(id);n.textContent=text||"";n.className="msg"+(bad?" err":"")}
+  function request(path,body){return fetch(API+path,{method:body?"POST":"GET",credentials:"same-origin",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||"Request failed ("+r.status+")");return d})})}
+  function show(which){["discordPanel","passwordPanel","forgotPanel"].forEach(function(id){$(id).hidden=id!==which})}
+  $("discordLogin").onclick=function(){if(!API){message("discordMsg","The website API is not configured.",true);return}location.href=API+"/auth/discord"};
+  $("passwordSubmit").onclick=function(){var password=$("newPassword").value,confirm=pending&&pending.mode==="create"?$("confirmPassword").value:password;if(password.length<12){message("passwordMsg","Use a password with at least 12 characters.",true);return}if(password!==confirm){message("passwordMsg","The passwords do not match.",true);return}var b=$("passwordSubmit");b.disabled=true;message("passwordMsg","Checking your account…",false);request("/auth/complete",{password:password,confirm_password:confirm}).then(function(){location.href="/#profile"}).catch(function(e){message("passwordMsg",e.message,true)}).then(function(){b.disabled=false})};
+  $("forgotLink").onclick=function(){requestSent=false;$("resetFields").hidden=true;message("forgotMsg","",false);show("forgotPanel")};
+  $("sendCode").onclick=function(){var b=$("sendCode");b.disabled=true;message("forgotMsg","Requesting a code…",false);request("/auth/password/forgot",{}).then(function(d){requestSent=true;$("resetFields").hidden=false;message("forgotMsg",d.message||"A code was sent to your Discord DMs. It expires in 30 seconds.",false)}).catch(function(e){message("forgotMsg",e.message,true)}).then(function(){b.disabled=false})};
+  $("resetSubmit").onclick=function(){if(!requestSent){message("forgotMsg","Request a reset code first.",true);return}var code=$("resetCode").value.trim(),password=$("resetPassword").value,confirm=$("resetConfirm").value;if(!/^\d{6}$/.test(code)){message("forgotMsg","Enter the 6-digit code from your Discord DMs.",true);return}if(password.length<12){message("forgotMsg","Use a password with at least 12 characters.",true);return}if(password!==confirm){message("forgotMsg","The passwords do not match.",true);return}var b=$("resetSubmit");b.disabled=true;message("forgotMsg","Verifying code…",false);request("/auth/password/reset",{code:code,password:password,confirm_password:confirm}).then(function(){location.href="/#profile"}).catch(function(e){message("forgotMsg",e.message,true)}).then(function(){b.disabled=false})};
+  $("forgotBack").onclick=function(){show("passwordPanel")};
+  $("newPassword").addEventListener("keydown",function(e){if(e.key==="Enter")$("passwordSubmit").click()});
+  var query=new URLSearchParams(location.search),error=query.get("auth_error");
+  var messages={discord_cancelled:"Discord sign-in was cancelled.",invalid_callback:"The Discord sign-in response was incomplete.",state_expired:"The sign-in session expired. Please try again.",oauth_not_configured:"Discord sign-in is not configured on the bot host.",join_failed:"The bot could not add you to the Hunter Domain server. Check its permissions and try again.",oauth_failed:"Discord sign-in failed. Please try again."};
+  if(query.get("auth")==="continue"){
+    show("passwordPanel");message("passwordMsg","Confirming your Discord account…",false);
+    request("/auth/pending").then(function(d){pending=d.user;$("passwordHeading").textContent=pending.mode==="create"?"Create A Password":"Sign-In";$("passwordIntro").textContent=pending.mode==="create"?"Create a password for your Hunter Domain website account.":"Enter your Hunter Domain password to continue.";$("confirmPasswordWrap").hidden=pending.mode!=="create";$("newPassword").autocomplete=pending.mode==="create"?"new-password":"current-password";$("passwordSubmit").textContent=pending.mode==="create"?"Create Account":"Sign In";$("forgotLink").hidden=pending.mode!=="login";message("passwordMsg","Discord account verified: "+pending.display_name,false);history.replaceState(null,"",location.pathname)}).catch(function(e){show("discordPanel");message("discordMsg",e.message,true)})
+  }else{show("discordPanel");if(error)message("discordMsg",messages[error]||"Discord sign-in failed.",true)}
+})();
+</script>
+</body>
+</html>
