@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
@@ -50,8 +51,8 @@
       "destination": "/api/proxy?path=domain/:path*"
     },
     {
-      "source": "/api/:path*",
-      "destination": "/api/proxy?path=api/:path*"
+      "source": "/api/((?!proxy(?:/|$)).*)",
+      "destination": "/api/proxy?path=api/$1"
     },
     {
       "source": "/health",
