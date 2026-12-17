@@ -1,0 +1,30 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+bot/.env
+bot/.env.*
+!bot/.env.example
+info.env
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db-*
+
+# Local editor/system files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# SQLite transient journal and shared-memory files
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm
