@@ -1,0 +1,3 @@
+/* Particles background: fixed, behind every card, never intercepts clicks */
+#particles-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+#particles-bg .particles-canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
