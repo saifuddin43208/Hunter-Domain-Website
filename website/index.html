@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hunter Domain</title>
+<meta name="description" content="The official website for the Hunter Domain Discord community, PLAYER HUNTER YouTube channel, and projects created by playerhunter.gg.">
+<meta name="keywords" content="Hunter Domain, playerhunter.gg, PLAYER HUNTER, Hunter External, Hunter projects, Discord community">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://hunter-domain.vercel.app/">
+<link rel="icon" type="image/webp" href="/assets/hunter-domain-logo.webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hunter Domain">
+<meta property="og:title" content="Hunter Domain — Official Website">
+<meta property="og:description" content="The official hub for the Hunter Domain Discord community, PLAYER HUNTER YouTube channel, and projects created by playerhunter.gg.">
+<meta property="og:url" content="https://hunter-domain.vercel.app/">
+<meta property="og:image" content="https://hunter-domain.vercel.app/assets/hunter-domain-logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hunter Domain — Official Website">
+<meta name="twitter:description" content="The official hub for the Hunter Domain community and projects by playerhunter.gg.">
+<meta name="twitter:image" content="https://hunter-domain.vercel.app/assets/hunter-domain-logo.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hunter Domain","url":"https://hunter-domain.vercel.app/","description":"The official website for the Hunter Domain Discord community, PLAYER HUNTER YouTube channel, and projects created by playerhunter.gg.","publisher":{"@type":"Person","name":"playerhunter.gg"}}</script>
+<meta name="claude:search" content="Hunter Domain is a personal developer platform that gathers projects by playerhunter.gg. Stage 1 front end: collapsible left sidebar, dot-grid background, subtle cursor light, black theme, live reviews, member statistics and links from the Discord bot API, and documentation. Minimal black, white and gray design, similar to a developer documentation site.">
+<style>
+:root{--bg:#fafafa;--panel:#fff;--text:#111;--muted:#6b6b6b;--line:#e2e2e2;--grid:rgba(0,0,0,.09);--glow:rgba(0,0,0,.06);--accent:#111;--accent-ink:#fff;--font:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sw:236px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--panel:#151515;--text:#ededed;--muted:#8d8d8d;--line:#2a2a2a;--grid:rgba(255,255,255,.08);--glow:rgba(255,255,255,.07);--accent:#ededed;--accent-ink:#111;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--panel:#0b0b0b;--text:#ededed;--muted:#8d8d8d;--line:#2a2a2a;--grid:rgba(255,255,255,.08);--glow:rgba(255,255,255,.07);--accent:#fff;--accent-ink:#000;color-scheme:dark}
+html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 .9375rem/1.55 var(--font);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:none;background-size:24px 24px}
+#glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;z-index:0;pointer-events:none;background:none;opacity:0;transition:opacity .3s;will-change:transform}
+@media (pointer:coarse),(prefers-reduced-motion:reduce){#glow{display:none}}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.side{position:fixed;left:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);width:var(--sw);background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px 10px;z-index:5;transition:width .18s ease}
+.brand{display:flex;align-items:center;gap:10px;height:44px;padding:0 8px;font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden}
+.logo{width:28px;height:28px;flex:none;border:1px dashed var(--muted);border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:.6rem;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+nav{margin-top:10px;display:flex;flex-direction:column;gap:2px}
+nav a,.toggle{position:relative;display:flex;align-items:center;gap:12px;height:38px;padding:0 10px;border-radius:6px;color:var(--muted);text-decoration:none;white-space:nowrap;background:none;border:0;font:inherit;cursor:pointer;width:100%}
+nav a:hover,.toggle:hover{background:var(--bg);color:var(--text)}
+nav a[aria-current="page"]{color:var(--text);background:var(--bg);box-shadow:inset 2px 0 0 var(--accent)}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.toggle{margin-top:auto}
+.collapsed{--sw:62px}
+.collapsed .lbl{display:none}
+.collapsed .toggle svg{transform:rotate(180deg)}
+.collapsed [data-tip]:hover::after,.collapsed [data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--text);color:var(--bg);padding:3px 8px;border-radius:5px;font-size:.78rem;pointer-events:none;z-index:9}
+main{position:relative;z-index:1;margin-left:var(--sw);padding:48px clamp(20px,5vw,64px);min-height:100vh;transition:margin .18s ease}
+.page{max-width:880px;margin:0 auto}
+h1{font-size:1.5rem;font-weight:600;margin:0 0 6px;letter-spacing:normal}
+.sub{color:var(--muted);margin:0 0 28px}
+.home{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.home .logo{width:96px;height:96px;border-radius:14px;font-size:.75rem;margin-bottom:20px}
+.home h1{font-size:2rem}
+.home p{max-width:460px;color:var(--muted);margin:8px 0 0}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:28px;color:var(--muted);background:var(--panel)}
+.empty b{display:block;color:var(--text);margin-bottom:4px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:var(--panel);color:var(--muted);border:0;border-right:1px solid var(--line);padding:6px 12px;font:inherit;cursor:pointer}
+.seg button:last-child{border:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+select,input[type=color],.btn{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+input[type=color]{padding:2px;width:40px;height:32px;cursor:pointer}
+.btn{cursor:pointer}
+[hidden]{display:none!important}
+.logo:has(img){border:0;border-radius:0;overflow:visible}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.page:not([hidden])>*{animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+.page>:nth-child(2){animation-delay:.07s}.page>:nth-child(3){animation-delay:.14s}.page>:nth-child(4){animation-delay:.21s}.page>:nth-child(n+5){animation-delay:.28s}
+@media (prefers-reduced-motion:reduce){@keyframes up{from{opacity:0}to{opacity:1}}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:24px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:14px}
+.stat b{display:block;font-size:1.5rem;font-weight:600}.stat span{color:var(--muted);font-size:.8rem}
+.chart{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:14px;margin-bottom:16px}
+.chart h2,.rv h2{font-size:.9rem;font-weight:600;margin:0 0 8px}
+.chart svg{width:100%;height:auto;display:block;cursor:default}.chart text{fill:var(--muted);font-size:10px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:14px;margin-bottom:10px}
+.card p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.card small{color:var(--muted)}
+.star{letter-spacing:2px}
+.rv input,.rv textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;margin-bottom:10px}
+.rv textarea{min-height:84px;resize:vertical}
+.sb button{background:none;border:0;color:var(--muted);font-size:1.5rem;cursor:pointer;padding:0 2px}.sb button[aria-pressed="true"]{color:var(--text)}
+.pick{margin-top:28px}.pick small{display:block;color:var(--muted);margin-bottom:8px}
+.pick{width:min(100%,560px);margin:28px auto 0}
+.pick .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;overflow:hidden;border-radius:8px}
+.pick .seg button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;padding:10px 6px;text-align:center;white-space:normal;line-height:1.25;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pick .seg button:nth-child(3n){border-right:0}
+.pick .seg button:nth-last-child(-n+3){border-bottom:0}
+.pick .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+@media(max-width:420px){.pick .seg button{font-size:.82rem;min-height:46px;padding:9px 4px}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.pick .seg{flex-wrap:wrap;justify-content:center}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none}
+:root:not([data-vibe="none"]) :is(.card,.stat,.chart,.empty){position:relative}
+:root[data-vibe="snowfall"]{--bg:#04080f;--panel:#09111b;--text:#eef4fb;--muted:#8ea6c0;--line:#1b2c40;--grid:rgba(190,225,255,.10);--glow:rgba(170,215,255,.13);--accent:#dcecff;--accent-ink:#04080f}
+:root[data-vibe="snowfall"] body::after{background:none}
+:root[data-vibe="rain"]{--bg:#05070b;--panel:#0a0e14;--text:#e8edf3;--muted:#7f8da0;--line:#1a2330;--grid:rgba(120,160,210,.09);--glow:rgba(110,170,255,.12);--accent:#7fb4ff;--accent-ink:#05070b}
+:root[data-vibe="rain"] body::after{background:none}
+:root[data-vibe="cosmic"]{--bg:#07040f;--panel:#0e0a1a;--text:#f0eafc;--muted:#9a8cb8;--line:#2a2145;--grid:rgba(180,140,255,.10);--glow:rgba(160,110,255,.16);--accent:#b794ff;--accent-ink:#0b0616}
+:root[data-vibe="cosmic"] body::after{background:none}
+:root[data-vibe="inferno"]{--bg:#0a0504;--panel:#140a07;--text:#f6e9e2;--muted:#a8857a;--line:#33180f;--grid:rgba(255,120,60,.09);--glow:rgba(255,100,40,.15);--accent:#ff7a3c;--accent-ink:#140a07}
+:root[data-vibe="inferno"] body::after{background:none}
+:root[data-vibe="fog"]{--bg:#07090a;--panel:#0d1011;--text:#e4e9ea;--muted:#8b9799;--line:#1d2527;--grid:rgba(180,200,205,.07);--glow:rgba(190,210,215,.09);--accent:#b8c6c9;--accent-ink:#07090a}
+:root[data-vibe="fog"] body::after{background:none;border-color:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
+.card,.stat,.chart,.empty,.side{box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 30px rgba(0,0,0,.35)}
+.seg button{background:transparent}
+.rv textarea,.rv input{background-color:rgba(255,255,255,.04)}
+.hp{position:absolute;left:-9999px}
+.lk{display:flex;gap:12px;align-items:center;color:var(--text);text-decoration:none}.lk:hover{border-color:var(--muted)}
+.dchev{margin-left:auto;width:14px;height:14px;transform:rotate(180deg);transition:transform .15s}
+nav.docs-open>a[data-p="documentation"] .dchev,nav.stats-open>a[data-p="statistics"] .dchev{transform:rotate(-90deg)}
+nav.stats-open #stSub{grid-template-rows:1fr;opacity:1;visibility:visible;margin:2px 0 6px 19px;transition-delay:0s}
+.dsubs{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;margin:0 0 0 19px;transition:grid-template-rows .28s ease,opacity .22s ease,margin .28s ease,visibility 0s .28s}
+.dsi{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:1px;padding-left:10px;border-left:1px solid var(--line)}
+nav.docs-open #dcSub{grid-template-rows:1fr;opacity:1;visibility:visible;margin:2px 0 6px 19px;transition-delay:0s}.collapsed .dsubs{display:none!important}
+@keyframes slideIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+.doc{animation:slideIn .4s cubic-bezier(.2,.7,.2,1) both}
+.dsubs a{height:auto;min-height:30px;padding:5px 10px;font-size:.85rem;line-height:1.25;white-space:normal}
+.dct{font-size:1.25rem;font-weight:600;margin:0 0 4px}
+.dl{display:block;text-decoration:none;color:var(--text)}.dl:hover{border-color:var(--muted)}.dl small{color:var(--muted)}
+.dback{display:inline-block;color:var(--muted);text-decoration:none;margin-bottom:14px;font-size:.85rem}.dback:hover{color:var(--text)}
+main{overflow-x:clip}
+.dbody{max-width:68ch;overflow-wrap:anywhere}.dbody h2{font-size:1.05rem;margin:28px 0 8px}.dbody h3{font-size:.95rem;margin:22px 0 6px}.dbody p{margin:0 0 12px}
+.dbody ul,.dbody ol{margin:0 0 14px;padding-left:22px}.dbody li{margin-bottom:4px}
+.dbody code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:rgba(255,255,255,.07);padding:1px 5px;border-radius:4px}
+.dbody pre{overflow-x:auto;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:6px;padding:12px}.dbody pre code{background:none;padding:0}
+.tw{overflow-x:auto;margin-bottom:14px}.dbody table{border-collapse:collapse;width:100%}.dbody th,.dbody td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.dsec{margin-top:34px;padding-top:6px}.dsec:first-of-type{margin-top:26px}
+.dsub,.dsolo .dbody h3{font-size:1.15rem;font-weight:600;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);max-width:68ch}
+.dsolo .dbody h3{margin-top:34px}.dsolo .dbody h3:first-child{margin-top:0}
+.dsolo .dbody h4{font-size:.98rem;margin:22px 0 6px}
+.dbody h4{font-size:.98rem;margin:22px 0 6px}.dbody h5,.dbody h6{font-size:.9rem;margin:18px 0 6px}
+.dup{color:var(--muted);font-size:.8rem;margin-top:26px}
+.dnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;max-width:68ch}.dnav .card{margin:0}
+.mbar,.scrim{display:none}
+@media (max-width:900px){
+.mbar{display:flex;position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:52px;align-items:center;gap:10px;padding:0 12px;z-index:4;background:rgba(10,10,10,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.mbtn{background:none;border:0;color:var(--text);width:40px;height:40px;display:grid;place-items:center;border-radius:6px;cursor:pointer}
+.mname{font-weight:600;letter-spacing:.02em}
+.side{width:min(280px,84vw);transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;z-index:7}
+.side.open{transform:none;visibility:visible;transition-delay:0s}
+.scrim{display:block;position:fixed;inset:0;z-index:6;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.show{opacity:1;pointer-events:auto}
+.collapsed .lbl{display:inline}
+.collapsed .dsubs{display:grid!important}
+.toggle{display:none}
+[data-tip]::after{display:none!important}
+main{margin-left:0;padding:calc(52px + 24px) 16px 32px}
+.dcpick{display:block;width:100%}
+}
+
+/* Account, skeleton, chart-hover and compact UI additions */
+.top-actions{position:fixed;right:26px;top:16px;z-index:6;display:flex;gap:8px;align-items:center}
+.top-actions .btn{min-width:92px;padding:8px 13px;background:var(--panel);box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.btn.primary,.auth-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.auth-page{min-height:calc(100vh - 96px);display:grid;place-items:center}
+.auth-card{width:min(100%,430px);padding:28px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 18px 60px rgba(0,0,0,.22);text-align:center}
+.auth-card .logo{width:88px;height:88px;margin:0 auto 12px}
+.auth-card h1{font-size:1.45rem;margin:0 0 22px}
+.auth-card h2{font-size:1.05rem;margin:0 0 8px}
+.auth-card .sub{font-size:.84rem;margin:0 0 20px}
+.auth-card .btn{width:100%;min-height:44px;margin-top:8px}
+.auth-card .auth-fields{text-align:left;margin:18px 0 8px}
+.auth-fields label{display:block;font-size:.82rem;color:var(--muted);margin:10px 0 5px}
+.auth-fields input{width:100%;padding:11px 12px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+.or-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;margin:16px 0 6px}
+.or-divider:before,.or-divider:after{content:"";height:1px;background:var(--line);flex:1}
+.auth-msg{display:block;min-height:1.5em;color:var(--muted);font-size:.82rem;margin-top:12px}
+.auth-msg.err{color:#e28e8e}
+.profile-banner{height:156px;border-radius:10px;background:none;background-size:cover;background-position:center;border:1px solid var(--line)}
+.profile-head{display:flex;align-items:flex-end;gap:16px;margin:-42px 0 22px;padding:0 18px;position:relative}
+.profile-avatar{width:92px;height:92px;border:4px solid var(--panel);border-radius:50%;background:var(--bg);object-fit:cover}
+.profile-name{padding-bottom:5px;min-width:0}.profile-name h2{font-size:1.15rem;margin:0}.profile-name small{color:var(--muted)}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile-grid .card{margin:0;min-width:0}.profile-grid h3{font-size:.88rem;margin:0 0 10px}
+.profile-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.profile-chart-card.chart{margin:0;min-width:0}.profile-chart-host{position:relative;width:100%;overflow:hidden}.profile-chart-host svg{display:block;width:100%;height:auto;cursor:crosshair}.profile-chart-tip{position:absolute;display:none;z-index:3;top:4px;max-width:calc(100% - 16px);padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);box-shadow:0 5px 18px rgba(0,0,0,.28);font-size:.72rem;white-space:nowrap;pointer-events:none}.skeleton-copy{display:grid;gap:18px;margin:12px 0 20px}.skeleton-copy-group{display:grid;gap:8px}.skeleton-copy-group .skeleton-line{height:11px;margin:0}.skeleton-copy-group .skeleton-line:nth-child(2){width:94%}.skeleton-copy-group .skeleton-line:nth-child(3){width:74%}.skeleton-copy-group .skeleton-line:nth-child(4){width:48%}.profile-chart-host .gridline{stroke:var(--line);stroke-width:1}.profile-chart-host .axis-label{fill:var(--muted);font-size:10px}.profile-chart-host .activity-line{fill:none;stroke:var(--text);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.profile-chart-host .activity-point{fill:var(--panel);stroke:var(--text);stroke-width:2}
+.profile-role-list{display:flex;flex-direction:column;gap:7px}.profile-role{border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:.82rem;background:var(--bg)}
+.side-footer{display:flex;flex:0 0 auto;flex-direction:column;gap:8px;margin-top:auto;padding-top:10px}.side-action{display:flex;align-items:center;gap:12px;min-height:38px;padding:0 10px;border-radius:6px;color:var(--muted);background:none;border:0;font:inherit;text-align:left;cursor:pointer;width:100%;margin:0}.side-action:hover{background:var(--bg);color:var(--text)}.side-action[hidden]{display:none!important}.collapsed .side-action .lbl{display:none}.collapsed .side-action{justify-content:center}
+#nav{flex:1 1 auto;min-height:0;overflow-y:auto}#sidebarSignout{flex:0 0 auto}.side-footer>.toggle{flex:0 0 auto;margin:0!important}
+.profile-tags{display:flex;gap:6px;flex-wrap:wrap}.profile-tag{border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted);font-size:.78rem}
+.profile-stat{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.profile-stat:last-child{border-bottom:0}.profile-stat span{color:var(--muted)}
+.guild-list{display:grid;gap:7px}.guild-item{display:flex;align-items:center;gap:9px}.guild-item img{width:26px;height:26px;border-radius:8px}.guild-item small{color:var(--muted)}
+
+[data-page="reviews"] .stat,[data-page="reviews"] .rv,[data-page="reviews"] #rvList>.card{color:var(--text);border-color:var(--line);background:var(--panel)}
+[data-page="reviews"] .rv input,[data-page="reviews"] .rv textarea{color:var(--text);border-color:var(--line);background:var(--bg)}
+[data-page="reviews"] .rv .sb button{color:var(--muted)}
+[data-page="reviews"] .rv .sb button[aria-pressed="true"],[data-page="reviews"] .star{color:var(--accent)}
+
+/* Keep route changes instant; navigation is handled client-side without document reloads. */
+.page:not([hidden])>*{animation:none}
+.guest-protected-page{position:relative;min-height:calc(100vh - 88px)}
+.guest-blur-content{min-height:inherit;transition:filter .2s ease,opacity .2s ease}
+.guest-blur-content.is-blurred{filter:blur(5px);opacity:.42;pointer-events:none;user-select:none}
+.guest-access-overlay{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:24px}
+.guest-access-overlay[hidden]{display:none!important}
+.guest-access-card{width:min(100%,370px);padding:28px 24px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 18px 60px rgba(0,0,0,.28);text-align:center}
+.guest-access-card .logo{width:82px;height:82px;margin:0 auto 13px;border-radius:12px}
+.guest-access-card h2{font-size:1.25rem;margin:0 0 8px}
+.guest-access-card p{color:var(--muted);font-size:.9rem;margin:0 0 17px}
+.guest-access-card .btn{min-width:150px}
+.profile-avatar-placeholder{display:grid;place-items:center;color:var(--muted);font-weight:700;font-size:1.3rem}
+
+.chart{position:relative}.chart-host{position:relative}.chart-tip{position:absolute;display:none;z-index:2;top:5px;max-width:220px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel);box-shadow:0 5px 18px rgba(0,0,0,.28);font-size:.75rem;white-space:nowrap;pointer-events:none}
+/* Tooltips are viewport-fixed so chart cards, backdrop filters and overflow never cover them. */
+.chart-host svg,.profile-chart-host svg{cursor:crosshair}
+.profile-chart-host{overflow:visible}
+.chart-tip,.profile-chart-tip{position:fixed!important;z-index:99999!important;display:none;max-width:min(260px,calc(100vw - 24px));padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);box-shadow:0 8px 28px rgba(0,0,0,.55);font-size:.75rem;line-height:1.45;white-space:pre-line;pointer-events:none}
+.skeleton{display:block;position:relative;overflow:hidden;background:var(--line);border-radius:6px;opacity:.62}
+.skeleton:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:none;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+.skeleton-line{height:12px;margin:9px 0}.skeleton-line.wide{width:82%}.skeleton-line.mid{width:58%}.skeleton-line.short{width:34%}.skeleton-card{height:84px;border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--panel)}
+.skeleton-row{height:56px;border-bottom:1px solid var(--line);padding:10px 0}
+#stCards .skeleton-card,#dlCards .skeleton-card{display:block}
+.skeleton-block{display:block;height:104px;border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--panel)}.skeleton-chart{height:150px;border:1px solid var(--line);border-radius:8px;background:none;opacity:.35}.guest-skeleton-lines{display:grid;gap:8px;margin:14px 0}.guest-skeleton-lines[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.skeleton:after{animation:none}}
+@media(max-width:900px){.top-actions{top:60px;right:16px}.auth-page{min-height:calc(100vh - 120px)}.profile-grid,.profile-charts{grid-template-columns:1fr}.profile-head{gap:10px}.profile-avatar{width:76px;height:76px}.profile-banner{height:125px}}
+
+
+/* Performance and responsive safeguards: keep effects lightweight on phones/tablets. */
+.premium-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.premium-card{min-width:0;padding:18px}
+.premium-card h2{font-size:1.08rem;margin:4px 0 8px}
+.premium-card p{color:var(--muted);margin:0 0 12px}
+.premium-card ul{padding-left:20px;margin:12px 0 18px}
+.premium-card li{margin:7px 0;overflow-wrap:anywhere}
+.premium-kicker{font-size:.72rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.premium-featured{border-color:var(--text)}
+.premium-plans{display:grid;gap:8px;margin-top:16px}
+.premium-plan{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:10px 0}
+.premium-plan span{color:var(--muted);font-size:.8rem;text-align:right}
+.premium-contact{display:inline-block;text-align:center;text-decoration:none;margin-top:10px}
+.premium-note{font-size:.8rem;margin-top:14px}
+@media(max-width:900px){
+  .premium-grid{grid-template-columns:1fr}
+  main{padding-left:14px;padding-right:14px}
+  .chart,.card,.stat{min-width:0}
+  .premium-plan{align-items:flex-start;flex-direction:column;gap:3px}
+  .premium-plan span{text-align:left}
+  .mbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--panel)}
+  .side,.card,.stat,.chart,.empty,.seg,.btn,select,input[type=color],.rv input,.rv textarea{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  .side,.card,.stat,.chart,.empty{box-shadow:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .side,.card,.stat,.chart,.empty,.seg,.btn,select,input[type=color],.rv input,.rv textarea{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;
+  }
+}
+
+
+/* Mobile-first layout and restrained visual system */
+html{min-width:320px;-webkit-text-size-adjust:100%}
+body{min-width:320px;max-width:100%;overflow-x:hidden;background:var(--bg)}
+body::before,body::after,#glow,#fx{display:none!important;background:none!important;opacity:0!important}
+h1,h2,h3,h4{letter-spacing:normal}
+.side,.card,.stat,.chart,.empty,.seg,.btn,select,input[type=color],.rv input,.rv textarea,
+.guest-access-card,.auth-card,.premium-card,.profile-role{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important
+}
+.card,.stat,.chart,.empty{border:0;border-radius:6px;background:var(--panel)}
+.guest-access-card,.auth-card{border:0;border-radius:8px;background:var(--panel);box-shadow:none}
+.premium-kicker{display:none!important}
+.premium-featured{border:0}
+.premium-plan{border:0;padding:8px 0}
+.profile-role{border:0;border-radius:0;background:transparent;padding:7px 0;border-bottom:1px solid var(--line)}
+.profile-banner{background:var(--panel)}
+.dsub,.dsolo .dbody h3{border:0;padding-bottom:0}
+.or-divider:before,.or-divider:after{display:none}
+.skeleton:after{display:none!important;background:none!important;animation:none!important}
+.skeleton-chart{background:var(--panel)!important;border:0!important;opacity:1!important}
+.chart-tip,.profile-chart-tip{border:0;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.28)}
+.mbar,.scrim{display:none}
+@media(max-width:900px){
+  .mbar{display:flex;position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:56px;align-items:center;gap:10px;padding:0 14px;z-index:7;background:var(--panel);border:0}
+  .mbar .logo{width:28px;height:28px;border:0;border-radius:0;background:transparent}
+  .mname{font-weight:600;letter-spacing:normal}
+  .mbtn{background:transparent;border:0;color:var(--text);width:40px;height:40px;display:grid;place-items:center;border-radius:0;cursor:pointer}
+  .side{position:fixed;left:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);width:min(310px,86vw);max-width:310px;transform:translateX(-102%);visibility:hidden;transition:transform .2s ease,visibility 0s .2s;z-index:8;overflow-y:auto;background:var(--panel);border:0;border-right:1px solid var(--line);box-shadow:none!important}
+  .side.open{transform:translateX(0);visibility:visible;transition-delay:0s}
+  .scrim{display:block;position:fixed;inset:0;z-index:6;background:#000;opacity:0;pointer-events:none;transition:opacity .2s}
+  .scrim.show{opacity:.55;pointer-events:auto}
+  .collapsed .lbl{display:inline}
+  .collapsed .dsubs{display:grid!important}
+  .toggle{display:none}
+  [data-tip]::after{display:none!important}
+  main{width:100%;max-width:100%;min-width:0;margin:0!important;padding:calc(56px + env(safe-area-inset-top,0px) + 20px) 16px calc(24px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+  .page{width:100%;max-width:100%;min-width:0}
+  .home{min-height:calc(100svh - 90px);width:min(100%,620px);margin:0 auto;padding:24px 0;justify-content:center}
+  .home .logo{width:76px;height:76px;margin-bottom:16px}
+  .home h1{font-size:clamp(1.65rem,6vw,2.15rem);line-height:1.2;margin-bottom:8px}
+  .home p{width:min(100%,42rem);padding:0 4px;margin:8px auto 0;overflow-wrap:anywhere}
+  .pick{width:min(100%,520px);margin:28px auto 0}
+  .pick .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:0;border:0;border-radius:0;overflow:visible}
+  .pick .seg button,.pick .seg button:nth-child(n){min-width:0;min-height:46px;padding:10px 8px;text-align:left;justify-content:flex-start;white-space:normal;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;line-height:1.3}
+  .pick .seg button[aria-pressed="true"]{background:transparent;color:var(--text);box-shadow:inset 2px 0 0 var(--accent);padding-left:12px}
+  .top-actions{top:calc(env(safe-area-inset-top,0px) + 62px);right:14px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .profile-grid,.profile-charts,.premium-grid{grid-template-columns:minmax(0,1fr)}
+  .profile-head{padding:0 8px}
+  .chart,.card,.stat,.premium-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .chart svg,.profile-chart-host svg{max-width:100%;height:auto}
+  .chart-host,.profile-chart-host{min-width:0;max-width:100%}
+  .premium-plan{align-items:flex-start;flex-direction:column;gap:3px}
+  .premium-plan span{text-align:left}
+  .dnav{grid-template-columns:minmax(0,1fr)}
+  .tw{max-width:100%;overflow-x:auto}
+}
+@media(max-width:380px){
+  main{padding-left:12px;padding-right:12px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .pick .seg button{font-size:.82rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="reviews" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/></symbol>
+<symbol id="statistics" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+<symbol id="premium" viewBox="0 0 24 24"><path d="M12 3l2.4 5.1 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8L12 3z"/><path d="M5 21h14"/></symbol>
+<symbol id="downloads" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+<symbol id="links" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></symbol>
+<symbol id="documentation" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+</defs>
+</svg>
+
+<div id="glow"></div>
+<header class="mbar"><button class="mbtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg class="i"><use href="#menu"/></svg></button><span class="logo" aria-hidden="true">LOGO</span><span class="mname">Hunter Domain</span></header>
+<div class="scrim" id="scrim"></div>
+
+<aside class="side" id="side" aria-label="Sidebar">
+  <div class="brand"><span class="logo" id="logoSlot" title="Replace via LOGO_SRC in the script">LOGO</span><span class="lbl">Hunter Domain</span></div>
+  <nav id="nav" aria-label="Primary"></nav>
+  <div class="side-footer">
+    <button class="side-action" id="sidebarSignout" type="button" hidden><svg class="i"><use href="#out"/></svg><span class="lbl">Sign out</span></button>
+    <button class="toggle" id="collapse" data-tip="Expand sidebar" aria-expanded="true" aria-label="Collapse sidebar"><svg class="i"><use href="#chev"/></svg><span class="lbl">Collapse</span></button>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1">
+  <section class="page home" data-page="home" hidden>
+    <div class="top-actions"><button class="btn" type="button" id="authButton" data-nudge="right">Sign in</button></div>
+    <span class="logo" data-logo>LOGO</span>
+    <h1>Hunter Domain</h1>
+    <p>This website was made to gather all projects created by <a href="https://discord.com/users/1305029091178844160" target="_blank" rel="noopener noreferrer">playerhunter.gg</a>.</p>
+    <div class="pick"><small id="pickLbl">Pick a theme</small><div class="seg" id="vibeSeg" role="group" aria-labelledby="pickLbl"><button data-v="none">None</button><button data-v="snowfall">Snowfall</button><button data-v="rain">Rainy Night</button><button data-v="cosmic">Cosmic</button><button data-v="inferno">Inferno</button><button data-v="fog">Silent Fog</button></div></div>
+  </section>
+
+  <section class="page guest-protected-page" data-page="reviews" hidden>
+    <div class="guest-blur-content" id="reviewsProtectedContent">
+      <h1>Reviews</h1><p class="sub">Feedback on projects.</p>
+      <div class="stats"><div class="stat"><b id="rvTotal">—</b><span>Total reviews</span></div><div class="stat"><b id="rvAvg">—</b><span>Average rating</span></div></div>
+      <div class="card rv" id="reviewForm" hidden><h2>Write a review</h2>
+        <p class="sub" id="reviewAs"></p>
+        <div class="sb" id="starIn" role="group" aria-label="Rating"></div>
+        <label for="rvBody">Review</label><textarea id="rvBody" maxlength="500"></textarea>
+        <input class="hp" id="rvHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" id="rvSend">Post review</button> <small id="rvMsg" role="status"></small></div>
+      <div id="rvList"><div class="card"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span></div><div class="card"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line short"></span></div></div>
+    </div>
+    <div class="guest-access-overlay" id="reviewsGuestOverlay" hidden>
+      <div class="guest-access-card"><span class="logo">LOGO</span><h2>Hunter Domain</h2><p>Sign-In to See this page</p><div class="guest-skeleton-lines" hidden aria-hidden="true"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span></div><button class="btn primary guest-signin" type="button" data-nudge="right">Sign in</button></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="statistics-server" hidden>
+    <h1>Server Analytics</h1><p class="sub">Discord community figures. Online activity is sampled every 30 minutes.</p>
+    <div class="stats" id="stCards" aria-live="polite"><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span></div>
+    <div class="chart"><h2>New members per day, last 30 days</h2><div id="chJoins" class="chart-host"><div class="skeleton-chart"></div></div></div>
+    <div class="chart"><h2>Members online, last 24 hours</h2><div id="chOnline" class="chart-host"><div class="skeleton-chart"></div></div></div>
+    <p class="sub" style="font-size:.8rem">Dates are UTC. Daily joins count members who are still in the server. A dash means unavailable, not zero.</p>
+  </section>
+
+  <section class="page" data-page="statistics-downloads" hidden>
+    <h1>Download Analytics</h1><p class="sub">Release-file download activity from Hunter Domain. Images and preview requests are not counted.</p>
+    <div class="stats" id="dlCards" aria-live="polite"><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span></div>
+    <div class="chart"><h2>Downloads per day, last 30 days</h2><div id="dlChart" class="chart-host"><div class="skeleton-chart"></div></div></div>
+    <div class="chart"><h2>Downloads this week</h2><div id="dlWeekChart" class="chart-host"><div class="skeleton-chart"></div></div></div>
+    <div class="card"><h2 style="font-size:.9rem;margin:0 0 10px">Most downloaded projects</h2><div id="dlTopProjects"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span></div></div>
+    <p class="sub" style="font-size:.8rem">Counts begin when download tracking is enabled. Repeat file requests by the same account are counted separately after the file is confirmed available.</p>
+  </section>
+
+  <section class="page" data-page="premium" hidden>
+    <h1>Premium</h1>
+    <p class="sub">Hunter External Free and Premium features, access durations and available purchase options.</p>
+    <div class="premium-grid">
+      <article class="card premium-card">
+<h2>Free</h2>
+        <p>Core features available without a subscription.</p>
+        <ul>
+          <li>Soru, Z-Boost and Skull M1 Boost</li>
+          <li>Soru distance: 1</li>
+          <li>Render Fix and Gray Sky presets</li>
+          <li>Flashstep and Portal Z macros</li>
+          <li>FAQ, bug reports and macro requests</li>
+          <li>Sign in again every 6 hours</li>
+        </ul>
+      </article>
+      <article class="card premium-card premium-featured">
+<h2>Premium</h2>
+        <p>Everything included in Free, plus the following:</p>
+        <ul>
+          <li>Full Soru distance slider</li>
+          <li>Injector for custom FFlag JSON</li>
+          <li>Draco VFX and 2nd Best FFlag presets</li>
+          <li>Sword XZ, Portal FZ, Sanguine Art C Portal Z and X Spam macros</li>
+          <li>Sign in again every 12 hours</li>
+        </ul>
+        <div class="premium-plans">
+          <div class="premium-plan"><b>Monthly / Per Month</b><span>300 Robux · 200M Fruit Value · $1.00 · 1 Server Boost</span></div>
+          <div class="premium-plan"><b>Yearly / Per Year</b><span>600 Robux · 1B Fruit Value · $6.50 · 3 Server Boosts</span></div>
+          <div class="premium-plan"><b>Lifetime</b><span>1000 Robux · 2B Fruit Value · $11.00 · 5 Server Boosts</span></div>
+        </div>
+        <a class="btn primary premium-contact" href="https://discord.com/channels/1547938679459152032/1567514827621007471" target="_blank" rel="noopener noreferrer">Buy Now</a>
+      </article>
+    </div>
+    <p class="sub premium-note">All purchases are final and non-refundable. Contact staff through the Buy Now ticket channel for purchase assistance.</p>
+  </section>
+
+  <section class="page guest-protected-page" data-page="downloads" hidden>
+    <div class="guest-blur-content" id="downloadsProtectedContent">
+      <h1>Downloads</h1><p class="sub">Project releases.</p>
+      <div id="downloadsList" class="download-grid" aria-live="polite"><div class="download-card"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span><span class="skeleton skeleton-line short"></span></div><div class="download-card"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span></div></div>
+    </div>
+    <div class="guest-access-overlay" id="downloadsGuestOverlay" hidden>
+      <div class="guest-access-card"><span class="logo">LOGO</span><h2>Hunter Domain</h2><p>Sign-In to See this page</p><div class="guest-skeleton-lines" hidden aria-hidden="true"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span></div><button class="btn primary guest-signin" type="button" data-nudge="right">Sign in</button></div>
+    </div>
+  </section>
+
+  <section class="page" data-page="links" hidden>
+    <h1>Links</h1><p class="sub">Profiles, communities and project links.</p>
+    <div id="lkList" aria-live="polite"><div class="card"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span></div><div class="card"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line short"></span></div></div>
+  </section>
+
+  <section class="page" data-page="documentation" hidden>
+    <h1>Documentation</h1><p class="sub">Guides and policies for Hunter Domain and its projects.</p>
+    <div id="dcBody" aria-live="polite"><div class="card"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span><span class="skeleton skeleton-line short"></span></div></div>
+  </section>
+
+  <section class="page guest-protected-page" data-page="profile" hidden>
+    <div class="guest-blur-content" id="profileProtectedContent">
+      <h1>Profile</h1><p class="sub">Your Hunter Domain account and Discord server profile.</p>
+      <div id="profileLoading" class="card" hidden aria-live="polite"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span><span class="skeleton skeleton-line short"></span></div>
+      <div id="profileContent"></div>
+      <div id="profileMessage" class="auth-msg" role="status"></div>
+    </div>
+    <div class="guest-access-overlay" id="profileGuestOverlay" hidden>
+      <div class="guest-access-card"><span class="logo">LOGO</span><h2>Hunter Domain</h2><p>Sign-In to See this page</p><div class="guest-skeleton-lines" hidden aria-hidden="true"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span></div><button class="btn primary guest-signin" type="button" data-nudge="right">Sign in</button></div>
+    </div>
+  </section>
+
+
+
+</main>
+
+<link rel="stylesheet" href="/downloads.css">
+<link rel="stylesheet" href="/icon-nudge.css">
+<script src="/api-config.js"></script>
+<script src="/downloads.js" defer></script>
+<script>
+(function(){
+var LOGO_SRC="/assets/hunter-domain-logo.webp"; /* set to your logo path, e.g. "assets/logo.svg"; one change updates every slot */
+var PAGES=[["home","Home"],["reviews","Reviews"],["statistics","Statistics"],["premium","Premium"],["downloads","Downloads"],["links","Links"],["documentation","Documentation"],["profile","Profile"]];
+var account=null,accountChecked=false,accountError="",statsClosed=false;
+var root=document.documentElement,FONTS={sans:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',serif:'ui-serif,Georgia,"Times New Roman",serif',mono:'ui-monospace,"SF Mono",Consolas,monospace'};
+function get(k,d){try{var v=localStorage.getItem("hd:"+k);return v===null?d:v}catch(e){return d}}
+function put(k,v){try{localStorage.setItem("hd:"+k,v)}catch(e){}}
+var $=function(s){return document.querySelector(s)};
+
+if(LOGO_SRC)document.querySelectorAll(".logo").forEach(function(l){l.innerHTML='<img alt="" src="'+LOGO_SRC+'">'});
+
+function routeKey(){
+  var path=decodeURIComponent(location.pathname.replace(/\/+$/,"")||"/");
+  if(path==="/"||path==="/home")return "home";
+  if(path==="/statistics"||path==="/statistics/server")return "statistics-server";
+  if(path==="/statistics/downloads")return "statistics-downloads";
+  if(path==="/documentation")return "documentation";
+  if(path.indexOf("/documentation/")===0)return "documentation-"+path.slice("/documentation/".length);
+  return path.slice(1)||"home";
+}
+function routePath(key){
+  if(key.indexOf("documentation-")===0)return "/documentation/"+key.slice("documentation-".length);
+  if(key==="statistics"||key==="statistics-server")return "/statistics/server";
+  if(key==="statistics-downloads")return "/statistics/downloads";
+  return key==="home"?"/home":"/"+key;
+}
+var nav=$("#nav");
+PAGES.forEach(function(p){
+  var target=p[0]==="statistics"?"statistics-server":p[0];
+  var a=document.createElement("a");a.href=routePath(target);a.dataset.p=p[0];a.dataset.tip=p[1];a.setAttribute("aria-label",p[1]);
+  a.innerHTML='<svg class="i"><use href="#'+(p[0]==="profile"?"user":p[0])+ '"/></svg><span class="lbl">'+p[1]+'</span>'+((p[0]==="documentation"||p[0]==="statistics")?'<svg class="i lbl dchev"><use href="#chev"/></svg>':"");nav.appendChild(a);
+  if(p[0]==="documentation"||p[0]==="statistics"){a.setAttribute("aria-expanded","false");var sd=document.createElement("div");sd.id=p[0]==="documentation"?"dcSub":"stSub";sd.className="dsubs";sd.innerHTML=p[0]==="documentation"?'<div class="dsi"></div>':'<div class="dsi"><a href="/statistics/server" data-st="server">Server Analytics</a><a href="/statistics/downloads" data-st="downloads">Download Analytics</a></div>';nav.appendChild(sd)}
+});
+function route(){
+  var key=routeKey();if(key==="statistics")key="statistics-server";
+  var isDocumentationRoute=key.indexOf("documentation-")===0;
+  var pageKey=isDocumentationRoute?"documentation":key;
+  var allowed=["home","reviews","statistics-server","statistics-downloads","premium","downloads","links","documentation","profile"];
+  if(allowed.indexOf(key)<0&&!isDocumentationRoute){key="home";pageKey="home"}
+  var h=key.indexOf("statistics-")===0?"statistics":pageKey;
+  document.querySelectorAll("[data-page]").forEach(function(s){s.hidden=s.dataset.page!==pageKey});
+  nav.querySelectorAll('a[data-p]').forEach(function(a){a.dataset.p===h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  nav.querySelectorAll('a[data-st]').forEach(function(a){a.dataset.st===(key==="statistics-downloads"?"downloads":"server")&&h==="statistics"?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  var stLink=nav.querySelector('a[data-p="statistics"]');if(stLink)stLink.setAttribute("aria-expanded",String(h==="statistics"&&!statsClosed));
+  var names={home:"Home",reviews:"Reviews","statistics-server":"Server Analytics","statistics-downloads":"Download Analytics",premium:"Premium",downloads:"Downloads",links:"Links",documentation:"Documentation",profile:"Profile"};
+  document.title=(pageKey==="home"?"":names[pageKey]+" · ")+"Hunter Domain";
+  if(key==="downloads"&&window.HDDownloads)window.HDDownloads.load(true);
+  if(key==="profile"){if(account)renderProfile(account);else if(accountChecked)renderGuestProfile();else showProfileSkeleton()}
+  syncGuestAccess();
+}
+route();
+
+function side(open){
+  $("#side").parentNode.classList.toggle("collapsed",!open);
+  var b=$("#collapse");b.setAttribute("aria-expanded",open);b.setAttribute("aria-label",open?"Collapse sidebar":"Expand sidebar");b.dataset.tip=open?"Collapse sidebar":"Expand sidebar";
+  put("side",open?"open":"closed");
+}
+$("#collapse").onclick=function(){side($("#collapse").getAttribute("aria-expanded")!=="true")};
+side(get("side","open")==="open");
+
+
+/* ---- live data: set API to your bot's public URL + /domain, e.g. "https://bot.example.com/domain" ---- */
+/* API base URL is configured once in api-config.js. */
+var API=window.HD_API_BASE ? window.HD_API_BASE.replace(/\/+$/,"")+"/domain" : "";
+/* ---- Discord website account flow ---- */
+function refreshAccountUI(){
+  window.HD_ACCOUNT=account;
+  var b=$("#authButton");if(b){b.textContent="Sign in";b.hidden=!!account;b.onclick=function(){location.href="/sign-in"}}
+  var sideOut=$("#sidebarSignout");if(sideOut)sideOut.hidden=!account;
+  $("#reviewForm").hidden=!account;
+  if(account&&$("#reviewAs"))$("#reviewAs").textContent="Posting as "+(account.display_name||account.username);
+  syncGuestAccess();
+  if(routeKey()==="profile"){if(account)renderProfile(account);else if(accountChecked)renderGuestProfile();else showProfileSkeleton()}
+  if(account&&window.HDDownloads&&routeKey()==="downloads")window.HDDownloads.load(true);
+}
+function syncGuestAccess(){
+  document.querySelectorAll(".guest-protected-page").forEach(function(page){
+    var checking=!accountChecked&&!accountError,guest=accountChecked&&!account,unavailable=!!accountError;
+    var blocked=checking||guest||unavailable;
+    var content=page.querySelector(".guest-blur-content"),overlay=page.querySelector(".guest-access-overlay");
+    if(content){content.classList.toggle("is-blurred",blocked);content.setAttribute("aria-hidden",blocked?"true":"false");content.inert=blocked}
+    if(overlay){
+      overlay.hidden=!blocked;
+      var prompt=overlay.querySelector("p"),button=overlay.querySelector(".guest-signin"),skeleton=overlay.querySelector(".guest-skeleton-lines");
+      if(prompt)prompt.textContent=accountError|| (checking?"Checking your sign-in…": "Sign-In to See this page");
+      if(button){button.hidden=checking&&!unavailable;button.textContent=unavailable?"Retry":"Sign in";button.dataset.action=unavailable?"retry":"signin";button.disabled=checking&&!unavailable}
+      if(skeleton)skeleton.hidden=!checking;
+    }
+  });
+}
+function authFetch(path,options){
+  options=Object.assign({credentials:"include",cache:"no-store",redirect:"follow"},options||{});
+  var controller=typeof AbortController!=="undefined"?new AbortController():null;
+  var timer=controller?setTimeout(function(){controller.abort()},12000):null;
+  if(controller&&!options.signal)options.signal=controller.signal;
+  return fetch(API+path,options).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||"Request failed ("+r.status+")");e.status=r.status;throw e}return j})})
+    .finally(function(){if(timer)clearTimeout(timer)});
+}
+function signOutWebsiteAccount(){authFetch("/auth/logout",{method:"POST"}).catch(function(){}).then(function(){account=null;accountChecked=true;accountError="";refreshAccountUI();location.href="/sign-in"})}
+$("#authButton").onclick=function(){location.href="/sign-in"};
+$("#sidebarSignout").onclick=signOutWebsiteAccount;
+function showProfileSkeleton(){var host=$("#profileContent"),loading=$("#profileLoading");if(host)host.hidden=true;if(loading)loading.hidden=false}
+function loadAccount(){
+  accountError="";accountChecked=false;showProfileSkeleton();syncGuestAccess();
+  return authFetch("/auth/me").then(function(d){account=d.user;accountChecked=true;accountError="";refreshAccountUI();return account}).catch(function(e){
+    if(e&&e.status===401){account=null;accountChecked=true;accountError="";refreshAccountUI();return null}
+    accountError="Could not verify your sign-in. Check your connection and retry.";
+    // Do not convert a temporary proxy/backend failure into a signed-out state.
+    refreshAccountUI();return null;
+  });
+}
+function renderGuestProfile(){
+  var host=$("#profileContent"),loading=$("#profileLoading");if(!host)return;
+  host.replaceChildren();
+  var banner=el("div","profile-banner"),head=el("div","profile-head"),avatar=el("div","profile-avatar profile-avatar-placeholder","?");
+  var name=el("div","profile-name");name.append(el("h2","","Display name"),el("small","","@username"));head.append(avatar,name);
+  var grid=el("div","profile-grid"),server=el("section","card"),roles=el("section","card");
+  server.append(el("h3","","Hunter Domain Server"),profileStat("Membership","—"),profileStat("Member since","—"),profileStat("Membership screening","—"),profileStat("Messages this week","—"),profileStat("Messages this month","—"),profileStat("Total messages","—"));
+  roles.append(el("h3","","Roles"),el("div","profile-role-list", ""));
+  grid.append(server,roles);
+  var charts=el("div","profile-charts");charts.append(profileActivityChart("Messages this week",[],[]),profileActivityChart("Messages this month",[],[]));
+  host.append(banner,head,grid,charts);host.hidden=false;if(loading)loading.hidden=true;
+}
+function renderProfile(user){
+  if(!user)return;var host=$("#profileContent"),loading=$("#profileLoading");if(!host)return;
+  host.replaceChildren();
+  if(user.server_member===false){
+    var restricted=el("section","card profile-restricted");
+    restricted.append(el("h2","","Your profile is available to server members"));
+    restricted.append(el("p","sub","Join the Hunter Domain support server to view your member information, roles and activity."));
+    var rejoin=el("button","btn primary","Continue With Discord");rejoin.type="button";rejoin.dataset.nudge="right";rejoin.onclick=function(){location.href="/sign-in"};
+    restricted.append(rejoin);host.append(restricted);host.hidden=false;if(loading)loading.hidden=true;return;
+  }
+  var banner=el("div","profile-banner");if(user.banner_url)banner.style.backgroundImage="url(\""+user.banner_url+"\")";
+  var head=el("div","profile-head"),avatar=el("img","profile-avatar");avatar.src=user.avatar_url||"";avatar.alt="Discord avatar";var name=el("div","profile-name");name.append(el("h2","",user.display_name||user.username),el("small","","@"+(user.username||"Discord user")));head.append(avatar,name);
+  var activity=user.activity||{},grid=el("div","profile-grid"),server=el("section","card"),roles=el("section","card");
+  server.append(el("h3","","Hunter Domain Server"));
+  server.append(profileStat("Membership","Active member"));
+  server.append(profileStat("Member since",user.joined_at?new Date(user.joined_at*1000).toLocaleDateString():"Not available"));
+  server.append(profileStat("Membership screening",user.screening_status||"Not available"));
+  server.append(profileStat("Messages this week",Number(activity.messages_this_week||0).toLocaleString()));
+  server.append(profileStat("Messages this month",Number(activity.messages_this_month||0).toLocaleString()));
+  server.append(profileStat("Total messages",Number(activity.messages_total??activity.messages_tracked??0).toLocaleString()));
+  roles.append(el("h3","","Roles"));var roleList=el("div","profile-role-list");
+  (user.roles||[]).forEach(function(role){roleList.append(el("div","profile-role",role))});
+  if(!roleList.childElementCount)roleList.append(el("small","sub","No additional roles"));roles.append(roleList);
+  grid.append(server,roles);
+  var history=activity.history||user.activity_history||[],map={};history.forEach(function(item){map[item.day]=Number(item.message_count||0)});
+  var now=new Date(),today=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+  var weekStart=new Date(today);weekStart.setUTCDate(today.getUTCDate()-((today.getUTCDay()+6)%7));
+  var weekLabels=[],weekValues=[];for(var i=0;i<7;i++){var d=new Date(weekStart);d.setUTCDate(weekStart.getUTCDate()+i);var key=d.toISOString().slice(0,10);weekLabels.push(profileDateLabel(d));weekValues.push(map[key]||0)}
+  var monthStart=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth(),1)),daysInMonth=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth()+1,0)).getUTCDate();
+  var monthLabels=[],monthValues=[];for(var m=0;m<daysInMonth;m++){var md=new Date(monthStart);md.setUTCDate(m+1);var mk=md.toISOString().slice(0,10);monthLabels.push(profileDateLabel(md));monthValues.push(map[mk]||0)}
+  var charts=el("div","profile-charts");charts.append(profileActivityChart("Messages this week",weekLabels,weekValues),profileActivityChart("Messages this month",monthLabels,monthValues));
+  host.append(banner,head,grid,charts);host.hidden=false;if(loading)loading.hidden=true;
+}
+function profileActivityChart(title,labels,values){
+  var card=el("section","chart profile-chart-card"),heading=el("h2","",title),host=el("div","profile-chart-host"),tip=el("div","profile-chart-tip");
+  card.append(heading,host);
+  var w=720,h=230,left=42,right=14,top=12,bottom=32,plotW=w-left-right,plotH=h-top-bottom;
+  var nums=values.map(function(v){return Math.max(0,Number(v)||0)}),max=Math.max(1,...nums),step=Math.pow(10,Math.floor(Math.log10(max))),scale=Math.ceil(max/step)*step;
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.setAttribute("role","img");svg.setAttribute("aria-label",title+" chart. Move the pointer across the chart to inspect the date and message count.");
+  function node(tag,attrs){var n=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.keys(attrs||{}).forEach(function(k){n.setAttribute(k,attrs[k])});return n}
+  for(var g=0;g<=4;g++){var y=top+(plotH*g/4),v=Math.round(scale*(4-g)/4),grid=node("line",{x1:left,y1:y,x2:w-right,y2:y,class:"gridline"});svg.append(grid);var t=node("text",{x:left-8,y:y+3,"text-anchor":"end",class:"axis-label"});t.textContent=v.toLocaleString();svg.append(t)}
+  var pts=[];nums.forEach(function(v,i){var x=left+(nums.length<=1?plotW/2:plotW*i/(nums.length-1)),y=top+plotH-(v/scale)*plotH;pts.push([x,y])});
+  for(var gx=0;gx<5;gx++){var x=left+plotW*gx/4;svg.append(node("line",{x1:x,y1:top,x2:x,y2:top+plotH,class:"gridline",opacity:".45"}))}
+  if(pts.length){svg.append(node("polyline",{points:pts.map(function(p){return p[0]+","+p[1]}).join(" "),class:"activity-line"}));pts.forEach(function(p){svg.append(node("circle",{cx:p[0],cy:p[1],r:3.5,class:"activity-point"}))})}
+  var stride=Math.max(1,Math.ceil(labels.length/6));labels.forEach(function(label,i){if(i%stride!==0&&i!==labels.length-1)return;var x=left+(labels.length<=1?plotW/2:plotW*i/(labels.length-1)),t=node("text",{x:x,y:h-8,"text-anchor":"middle",class:"axis-label"});t.textContent=label;svg.append(t)});
+  if(nums.length){
+    var crossX=node("line",{x1:pts[0][0],x2:pts[0][0],y1:top,y2:h-bottom,class:"gridline",visibility:"hidden","stroke-dasharray":"4 4"});
+    var crossY=node("line",{x1:left,x2:w-right,y1:pts[0][1],y2:pts[0][1],class:"gridline",visibility:"hidden","stroke-dasharray":"4 4"});
+    var focus=node("circle",{cx:pts[0][0],cy:pts[0][1],r:5,class:"activity-point",visibility:"hidden"});svg.append(crossX,crossY,focus);
+    svg.addEventListener("pointermove",function(e){var rect=svg.getBoundingClientRect();if(!rect.width)return;var px=(e.clientX-rect.left)/rect.width*w,ratio=Math.max(0,Math.min(1,(px-left)/plotW)),i=nums.length===1?0:Math.round(ratio*(nums.length-1));
+      crossX.setAttribute("x1",pts[i][0]);crossX.setAttribute("x2",pts[i][0]);crossX.setAttribute("visibility","visible");
+      crossY.setAttribute("y1",pts[i][1]);crossY.setAttribute("y2",pts[i][1]);crossY.setAttribute("visibility","visible");
+      focus.setAttribute("cx",pts[i][0]);focus.setAttribute("cy",pts[i][1]);focus.setAttribute("visibility","visible");
+      tip.textContent="Date: "+formatChartDate(labels[i]||("Point "+(i+1)))+"\nMessages: "+nums[i].toLocaleString();showChartTooltip(tip,e)});
+    svg.addEventListener("pointerleave",function(){crossX.setAttribute("visibility","hidden");crossY.setAttribute("visibility","hidden");focus.setAttribute("visibility","hidden");hideChartTooltip(tip)});
+  }else{host.append(el("p","sub","No activity data has been recorded yet."))}
+  host.append(svg);return card;
+}
+function profileDateLabel(date){return String(date.getUTCMonth()+1).padStart(2,"0")+"/"+String(date.getUTCDate()).padStart(2,"0")+"/"+date.getUTCFullYear()}
+
+function profileStat(label,value){var r=el("div","profile-stat");r.append(el("span","",label),el("b","",value));return r}
+document.querySelectorAll(".guest-signin").forEach(function(button){button.addEventListener("click",function(){if(button.dataset.action==="retry")loadAccount();else location.href="/sign-in"})});
+
+/* Preview-only copy of the starting documentation. Used ONLY while API is empty; once API is set, the bot database is the only source. */
+var DOCS_PREVIEW={"categories": [{"slug": "website", "name": "Website", "description": "How Hunter Domain works and what each page does.", "articles": [{"slug": "website-overview", "title": "Website Overview", "description": "What Hunter Domain is.", "updated_at": null}, {"slug": "website-navigation", "title": "Website Navigation", "description": "The pages of the website.", "updated_at": null}, {"slug": "home", "title": "Home", "description": "The landing page.", "updated_at": null}, {"slug": "reviews", "title": "Reviews", "description": "Public feedback on the projects.", "updated_at": null}, {"slug": "statistics", "title": "Statistics", "description": "Community numbers from the Discord server.", "updated_at": null}, {"slug": "downloads", "title": "Downloads", "description": "Where to get the projects.", "updated_at": null}, {"slug": "links", "title": "Links", "description": "Official platforms and communities.", "updated_at": null}, {"slug": "website-administration", "title": "Website Administration", "description": "How the site is managed.", "updated_at": null}]}, {"slug": "about", "name": "About playerhunter.gg", "description": "Who builds these projects and why.", "articles": [{"slug": "about-playerhunter-gg", "title": "About playerhunter.gg", "description": "The developer behind Hunter Domain.", "updated_at": null}]}, {"slug": "hunter-external", "name": "Hunter External", "description": "The Windows application for Roblox players.", "articles": [{"slug": "overview", "title": "Overview", "description": "What Hunter External is.", "updated_at": null}, {"slug": "installation", "title": "Installation", "description": "What you get and what you need.", "updated_at": null}, {"slug": "account-access", "title": "Account Access", "description": "How accounts work.", "updated_at": null}, {"slug": "free-and-premium", "title": "Free & Premium", "description": "What each plan includes.", "updated_at": null}, {"slug": "features", "title": "Features", "description": "What each feature does.", "updated_at": null}, {"slug": "configuration", "title": "Configuration", "description": "Keybinds and saved settings.", "updated_at": null}, {"slug": "updates", "title": "Updates", "description": "How new versions reach you.", "updated_at": null}, {"slug": "troubleshooting", "title": "Troubleshooting", "description": "Common problems and what to try.", "updated_at": null}, {"slug": "important-notice", "title": "Important Notice", "description": "Read this before using it.", "updated_at": null}]}, {"slug": "hunter-client", "name": "Hunter Client", "description": "The upcoming Android project. Coming soon.", "articles": [{"slug": "overview", "title": "Overview", "description": "What Hunter Client is.", "updated_at": null}, {"slug": "development-status", "title": "Development Status", "description": "Where the project stands.", "updated_at": null}, {"slug": "account-system", "title": "Account System", "description": "How accounts will work.", "updated_at": null}, {"slug": "account-recovery", "title": "Account Recovery", "description": "Getting back into your account.", "updated_at": null}, {"slug": "free-and-premium", "title": "Free & Premium", "description": "Plans for Hunter Client.", "updated_at": null}, {"slug": "planned-features", "title": "Planned Features", "description": "What is intended for release.", "updated_at": null}, {"slug": "updates", "title": "Updates", "description": "How update notices will be delivered.", "updated_at": null}]}, {"slug": "terms-of-service", "name": "Terms of Service", "description": "The rules for using Hunter Domain and its products.", "articles": [{"slug": "terms-of-service", "title": "Terms of Service", "description": "The rules for using Hunter Domain and its products.", "updated_at": null}]}, {"slug": "privacy-policy", "name": "Privacy Policy", "description": "What is stored and why.", "articles": [{"slug": "privacy-policy", "title": "Privacy Policy", "description": "What is stored and why.", "updated_at": null}]}, {"slug": "others", "name": "Others", "description": "Official links, notices and general information.", "articles": [{"slug": "official-links", "title": "Official Links", "description": "Where to find playerhunter.gg.", "updated_at": null}, {"slug": "important-notices", "title": "Important Notices", "description": "Things worth knowing.", "updated_at": null}, {"slug": "independent-development", "title": "Independent Development", "description": "Who is behind the projects.", "updated_at": null}, {"slug": "experimental-projects", "title": "Experimental Projects", "description": "Why things can change.", "updated_at": null}, {"slug": "third-party-compatibility", "title": "Third-Party Compatibility", "description": "Platforms and tools Hunter products depend on.", "updated_at": null}, {"slug": "premium-access", "title": "Premium Access", "description": "How Premium works across products.", "updated_at": null}, {"slug": "official-downloads", "title": "Official Downloads", "description": "Where to download safely.", "updated_at": null}, {"slug": "community-support", "title": "Community Support", "description": "Where to get help.", "updated_at": null}]}], "articles": {"website/website-overview": {"title": "Website Overview", "description": "What Hunter Domain is.", "content": "Hunter Domain is the central hub for projects developed under the playerhunter.gg name.\n\nThe website brings together project information, downloads, reviews, statistics and other resources in one place.\n\nYou can browse the whole site and download available products without creating an account.\n", "updated_at": null, "cat": "website"}, "website/website-navigation": {"title": "Website Navigation", "description": "The pages of the website.", "content": "The website currently has six pages:\n\n- Home\n- Reviews\n- Statistics\n- Downloads\n- Links\n- Documentation\n\nOn desktop they sit in the sidebar on the left. The sidebar can be collapsed to icons only, and it remembers your choice.\n\nDocumentation holds the guides about the website, the projects and the policies.\n", "updated_at": null, "cat": "website"}, "website/home": {"title": "Home", "description": "The landing page.", "content": "The Home page shows the Hunter Domain logo, the name and a short introduction. The introduction links to the developer's Discord profile.\n\nBelow it you can pick an atmosphere for the whole site: None, Snowfall, Rainy Night, Cosmic, Inferno or Silent Fog. Your choice is saved in your browser.\n", "updated_at": null, "cat": "website"}, "website/reviews": {"title": "Reviews", "description": "Public feedback on the projects.", "content": "Reviews are public, so anyone can read them without an account.\n\nThe top of the page shows the total number of reviews and the average rating. Each review has a name, a star rating from 1 to 5, the written text and the date it was posted.\n\nYou can write your own review on the same page.\n", "updated_at": null, "cat": "website"}, "website/statistics": {"title": "Statistics", "description": "Community numbers from the Discord server.", "content": "The Statistics page shows how the Discord community is doing:\n\n- Total members\n- Members who joined today\n- Members who joined this week\n- Members who joined this month\n- Members currently online\n\nTwo line charts show new members per day over the last 30 days and members online over the last 24 hours.\n\nThese numbers are retrieved through the Hunter Discord bot. If the bot cannot be reached, the page shows a dash instead of a number. A dash means the value is unavailable, not zero.\n\n## Download statistics\n\nDownload counts for Hunter External are planned for this page. They are not shown yet.\n", "updated_at": null, "cat": "website"}, "website/downloads": {"title": "Downloads", "description": "Where to get the projects.", "content": "The Downloads page lists selected Hunter projects.\n\nOnly the latest available version of each project is offered through the official download page. Older versions are not provided.\n\nNo account is needed to download.\n", "updated_at": null, "cat": "website"}, "website/links": {"title": "Links", "description": "Official platforms and communities.", "content": "The Links page collects the official Hunter-related platforms and communities.\n\nThe same links are also listed in [Official Links](#documentation-others--official-links).\n", "updated_at": null, "cat": "website"}, "website/website-administration": {"title": "Website Administration", "description": "How the site is managed.", "content": "The website is managed through an administrative panel operated by playerhunter.gg. The panel is private and is not part of the public site.\n\nThe administrator can manage:\n\n- Website content\n- Downloads\n- Reviews\n- Statistics\n- Documentation\n- Website settings\n\nThe website has a single operator, playerhunter.gg.\n", "updated_at": null, "cat": "website"}, "about/about-playerhunter-gg": {"title": "About playerhunter.gg", "description": "The developer behind Hunter Domain.", "content": "playerhunter.gg is an independent developer who enjoys experimenting with AI, programming and technology.\n\nMost projects are built through a mix of AI-assisted development, coding and personal experimentation. Development is something I do alongside student life.\n\nAn interest in Roblox, especially Blox Fruits, inspired me to make different tools and projects for PC and mobile players.\n\n## Why I started\n\nI started creating projects because I enjoy working with AI and code.\n\nWhat began as a personal interest slowly became something bigger. Over time, people started using my projects, sharing feedback and supporting the work. That community support is one of the main reasons I keep developing.\n\n## About Hunter Domain\n\nHunter Domain is the central hub for my projects. It brings together my tools, applications, updates and other work under one platform.\n\n## My approach\n\nMost of the work is done by myself, and AI-assisted development plays an important part in it. I build things with the resources and knowledge I have, then improve them through experimentation and community feedback.\n\n## My goal\n\nMy main goal is to grow a large and active community around my projects.\n\nMost projects are free. Some features are premium because they involve costs, and community donations have also helped cover development expenses.\n", "updated_at": null, "cat": "about"}, "hunter-external/overview": {"title": "Overview", "description": "What Hunter External is.", "content": "Hunter External is a Windows-oriented project made for Roblox users.\n\nIt combines different macros, movement-related features, configuration options and other utilities in one application.\n\nIt is developed with AutoHotkey and distributed as an executable with a supporting offset file. You do not need to install AutoHotkey separately.\n", "updated_at": null, "cat": "hunter-external"}, "hunter-external/installation": {"title": "Installation", "description": "What you get and what you need.", "content": "## What is in the package\n\n- The Hunter External executable (.exe)\n- A supporting offset file\n\n## Requirements\n\n- A supported Windows environment\n- Administrator privileges\n- An internet connection, for account authentication and subscription verification\n- Roblox, for the Roblox-related features\n\nAlways download Hunter External from an official source. See [Official Downloads](#documentation-others--official-downloads).\n", "updated_at": null, "cat": "hunter-external"}, "hunter-external/account-access": {"title": "Account Access", "description": "How accounts work.", "content": "Hunter External uses the Hunter account system. You create your account through the official Hunter Domain Discord bot.\n\n## Registration\n\nRegistration asks for:\n\n- Your Discord username\n- Your device type\n- Account credentials, which are generated for you during registration\n\n## Staying a member\n\nYou must remain a member of the official Hunter Domain Discord server to keep using your account.\n\n## Recovery\n\nIf you lose access, use the recovery option in the signup channel on the Discord server.\n", "updated_at": null, "cat": "hunter-external"}, "hunter-external/free-and-premium": {"title": "Free & Premium", "description": "What each plan includes.", "content": "## Free\n\n- Quick Launch Roblox\n- Soru Macro\n- Z-Boost\n- Skull Guitar M1 Boost\n- Selected macros\n- Selected FFlag presets\n- Bug reporting, feature requests, macro requests and FAQ-related support\n\n## Premium\n\nPremium includes everything in Free, plus:\n\n- Injector\n- Additional macros\n- The remaining FFlag presets\n\nFeatures included in an active Premium subscription do not need to be paid for separately.\n", "updated_at": null, "cat": "hunter-external"}, "hunter-external/features": {"title": "Features", "description": "What each feature does.", "content": "## Quick Launch Roblox\n\nA simple way to launch Roblox.\n\n## Soru Macro\n\nPerforms a configured key action after Flash Step.\n\n## Z-Boost\n\nGives a velocity boost when you activate your configured keybind and perform a move that matches the animation identifier the feature supports.\n\n## Skull Guitar M1 Boost\n\nGives a velocity boost when you hold Skull Guitar and press the selected keybind.\n\n## In-built TGM\n\nIncludes macros that can automatically perform configured sequences of moves.\n\n## Injector\n\nA Premium feature used to inject FFlag configurations.\n\n## Bug reports and requests\n\nYou can report bugs, request new features, request macros and ask questions through the available support system. Sending a request does not guarantee it will be implemented.\n", "updated_at": null, "cat": "hunter-external"}, "hunter-external/configuration": {"title": "Configuration", "description": "Keybinds and saved settings.", "content": "You can customize the supported keybinds. Changes are saved automatically.\n\nFFlag presets cannot be customized directly through the application.\n", "updated_at": null, "cat": "hunter-external"}, "hunter-external/updates": {"title": "Updates", "description": "How new versions reach you.", "content": "Hunter External is updated manually.\n\nNew versions are released after relevant Roblox updates and other necessary changes. You are notified when a new version is available.\n\nOutdated versions may stop working. If that happens, wait for the updated release and download the latest version from an official source.\n", "updated_at": null, "cat": "hunter-external"}, "hunter-external/troubleshooting": {"title": "Troubleshooting", "description": "Common problems and what to try.", "content": "## Hunter External is not working\n\nThe most common cause is an outdated version. Check whether a newer version has been announced and download it from an official source. If you are on the latest version, report the problem through the support system on the Discord server.\n\n## Account authentication fails\n\nAuthentication needs an internet connection and a Hunter account. You also need to still be a member of the Hunter Domain Discord server. If you lost your credentials, use the recovery option in the signup channel.\n\n## Premium features are unavailable\n\nPremium features need an active Premium subscription, which is verified online. Check your connection and your subscription status. Keep in mind that Premium is separate for each product.\n\n## Features stop working after a Roblox update\n\nRoblox updates can break features until a new version is released. Wait for the updated release, then download it.\n\n## The application does not start correctly\n\nRun it with administrator privileges, make sure you have everything from the package, and check your internet connection. If it still does not start, report it through the support system.\n", "updated_at": null, "cat": "hunter-external"}, "hunter-external/important-notice": {"title": "Important Notice", "description": "Read this before using it.", "content": "Hunter External interacts with Roblox-related functionality and may involve techniques that Roblox's rules restrict.\n\nUsing third-party tools can lead to account restrictions or other consequences.\n\nHunter External is independently developed and is not an official Roblox product.\n", "updated_at": null, "cat": "hunter-external"}, "hunter-client/overview": {"title": "Overview", "description": "What Hunter Client is.", "content": "**Status: COMING SOON**\n\nHunter Client is an upcoming Android project developed under the playerhunter.gg name.\n\nIt aims to bring selected Hunter External-style features to mobile players, so they can use functionality similar to what PC users already have.\n", "updated_at": null, "cat": "hunter-client"}, "hunter-client/development-status": {"title": "Development Status", "description": "Where the project stands.", "content": "**COMING SOON**\n\nHunter Client is currently unreleased and cannot be downloaded.\n\n## Compatibility\n\n- Platform: Android\n- Supported executor: Delta only\n\nOther platforms and executors are not confirmed.\n", "updated_at": null, "cat": "hunter-client"}, "hunter-client/account-system": {"title": "Account System", "description": "How accounts will work.", "content": "Hunter Client uses the same account database as Hunter External. You create your account through the Hunter Domain Discord bot.\n\n## Registration\n\n- Your Discord username\n- Your device type\n- Account credentials generated during registration\n\n## Rules\n\nYou must remain a member of the Hunter Domain Discord server.\n\nOne account can be used on multiple devices. There is no fixed device limit.\n", "updated_at": null, "cat": "hunter-client"}, "hunter-client/account-recovery": {"title": "Account Recovery", "description": "Getting back into your account.", "content": "Use the recovery option in the signup channel on the Hunter Domain Discord server.\n", "updated_at": null, "cat": "hunter-client"}, "hunter-client/free-and-premium": {"title": "Free & Premium", "description": "Plans for Hunter Client.", "content": "Hunter Client uses the same Free and Premium structure as Hunter External. Premium subscriptions are separate for each product.\n\n## Free\n\n- Selected macros and features\n\n## Premium\n\n- All Free features\n- Injector\n- Additional macros\n- Additional FFlag presets\n\n## Getting Premium\n\nPremium can be purchased or obtained through official giveaways. You can renew before it expires and get a renewal discount, or buy Premium again after it has expired.\n", "updated_at": null, "cat": "hunter-client"}, "hunter-client/planned-features": {"title": "Planned Features", "description": "What is intended for release.", "content": "## Planned\n\n- Soru\n- Z-Boost\n- Skull Guitar M1 Boost\n- Injector\n\n## Not confirmed\n\n- Additional macros\n\nNothing here is a promise. The final feature set will be published after release.\n", "updated_at": null, "cat": "hunter-client"}, "hunter-client/updates": {"title": "Updates", "description": "How update notices will be delivered.", "content": "Update notifications are planned to be delivered through direct messages from the Hunter Domain Discord bot.\n\nFurther details will be published after release.\n", "updated_at": null, "cat": "hunter-client"}, "terms-of-service/terms-of-service": {"title": "Terms of Service", "description": "The rules for using Hunter Domain and its products.", "content": "## 1. Acceptance of Terms\n\nBy using Hunter Domain or any Hunter product, you agree to these terms. If you do not agree, do not use them.\n\n## 2. About Hunter Domain\n\nHunter Domain is the central hub for projects developed independently by playerhunter.gg. It is not affiliated with Roblox Corporation.\n\n## 3. Acceptable Use\n\nYou must not:\n\n- Impersonate playerhunter.gg or Hunter Domain\n- Create fake Hunter products to scam others\n- Sell Hunter products without permission\n- Modify and redistribute Hunter products\n- Claim to be the official developer\n- Use the community to scam other members\n\nYou may:\n\n- Share official download links\n- Create videos featuring Hunter products\n- Create tutorials\n- Share screenshots of products\n\n## 4. Product Usage\n\nYou can use Hunter products under these terms. You cannot modify a product in order to redistribute it.\n\n## 5. Roblox Disclaimer\n\nHunter Domain is not affiliated with Roblox Corporation. Hunter products interact with Roblox-related functionality, and using third-party tools may lead to account restrictions or other consequences.\n\n## 6. Accounts and Access\n\nHunter accounts are created through the Hunter Domain Discord bot. You must remain a member of the official Discord server to keep using your account.\n\n## 7. Premium Services and Payments\n\nPremium unlocks additional features. Premium subscriptions are separate for each product, and can be purchased or obtained through official giveaways.\n\nAll purchases are final and non-refundable.\n\n## 8. Product Updates and Availability\n\nProducts are updated manually and outdated versions may stop working. The developer may discontinue a project without prior notice.\n\n## 9. Intellectual Property and Redistribution\n\nHunter products are created by playerhunter.gg. You may not sell them, or modify and redistribute them. Sharing official download links, making videos and tutorials, and sharing screenshots are allowed.\n\n## 10. Account Suspension\n\nThe developer may suspend accounts that violate these terms. A ban from the Discord server results in the suspension of the Hunter accounts associated with it.\n\n## 11. Changes to These Terms\n\nThese terms may be updated. The version on this page is the current one.\n\n## 12. Contact\n\nContact playerhunter.gg through the [Discord server](https://discord.com/invite/Vj32Bd7SSY) or the [Discord profile](https://discord.com/users/1305029091178844160).\n", "updated_at": null, "cat": "terms-of-service"}, "privacy-policy/privacy-policy": {"title": "Privacy Policy", "description": "What is stored and why.", "content": "## 1. Introduction\n\nThis policy describes what information Hunter Domain and the Hunter account system store, and how it is used.\n\n## 2. Information We Collect\n\nFor a Hunter account:\n\n- Discord User ID\n- Discord username\n- Hunter account username\n- Subscription plan\n- Registration date\n- Device type\n- Account recovery history\n\nIP addresses and email addresses are not collected as part of Hunter account registration. Under the current account system design, passwords are not stored.\n\nOn the website, a review you submit (the name you enter, your rating and your text) is stored and shown publicly.\n\n## 3. How Information Is Used\n\n- Account management\n- Authentication\n- Subscription verification\n- Account recovery\n- Security\n- Community membership verification\n\n## 4. Information Storage\n\nAccount information is stored in the Discord bot database. Only playerhunter.gg has access to it.\n\nAccount records are kept indefinitely unless you request deletion.\n\n## 5. Account Deletion\n\nYou can request account deletion. When a request is accepted, the stored account information associated with you is removed.\n\n## 6. Information Sharing\n\nYour account information is not shared with other users. Third-party services involved in running the platform are covered below.\n\n## 7. Discord Integration\n\nHunter accounts depend on Discord. The account system uses your Discord User ID and username, and checks your membership of the official server.\n\n## 8. Cookies and Tracking\n\nThe website does not currently use cookies for analytics or tracking. Display preferences, namely the sidebar state and the chosen atmosphere, are saved in your own browser and are not sent to the server.\n\n## 9. Data Security\n\nAccount information is accessible only to playerhunter.gg. No further security guarantees are made on this page.\n\n## 10. Third-Party Services\n\nThird-party services, including Discord and hosting providers, may process the information needed to operate the services.\n\n## 11. Changes to This Policy\n\nThis policy may be updated. The version on this page is the current one.\n\n## 12. Contact\n\nContact playerhunter.gg through the [Discord server](https://discord.com/invite/Vj32Bd7SSY) or the [Discord profile](https://discord.com/users/1305029091178844160).\n", "updated_at": null, "cat": "privacy-policy"}, "others/official-links": {"title": "Official Links", "description": "Where to find playerhunter.gg.", "content": "- Discord server: [discord.com/invite/Vj32Bd7SSY](https://discord.com/invite/Vj32Bd7SSY)\n- YouTube: [youtube.com/@playerhunter_4](https://www.youtube.com/@playerhunter_4)\n- Discord profile: [discord.com/users/1305029091178844160](https://discord.com/users/1305029091178844160)\n", "updated_at": null, "cat": "others"}, "others/important-notices": {"title": "Important Notices", "description": "Things worth knowing.", "content": "Hunter Domain and its projects are independently developed and maintained by playerhunter.gg.\n\nSome projects are experimental. Features may change, become unavailable or stop receiving updates.\n\nUpdates on external platforms can affect how a product works.\n\nOnly download Hunter products from official Hunter Domain sources.\n\nCommunity support is available through the official Discord server.\n", "updated_at": null, "cat": "others"}, "others/independent-development": {"title": "Independent Development", "description": "Who is behind the projects.", "content": "Every Hunter project is developed and maintained by playerhunter.gg. Hunter Domain is not affiliated with Roblox Corporation.\n\nSee [About playerhunter.gg](#documentation-about--about-playerhunter-gg) for the background.\n", "updated_at": null, "cat": "others"}, "others/experimental-projects": {"title": "Experimental Projects", "description": "Why things can change.", "content": "Some projects are experimental. Features may change, become unavailable or stop receiving updates. A project may also be discontinued without prior notice.\n", "updated_at": null, "cat": "others"}, "others/third-party-compatibility": {"title": "Third-Party Compatibility", "description": "Platforms and tools Hunter products depend on.", "content": "Updates to external platforms can change how a Hunter product behaves, or stop it from working until a new version is released.\n\nHunter Client is intended for Android and supports the Delta executor only. Other platforms and executors are not confirmed.\n", "updated_at": null, "cat": "others"}, "others/premium-access": {"title": "Premium Access", "description": "How Premium works across products.", "content": "Most projects are free. Some features are Premium because they involve costs.\n\nPremium subscriptions are separate for each product. Premium can be purchased or obtained through official giveaways, and can be renewed before it expires with a renewal discount.\n\nAll purchases are final and non-refundable. See the [Terms of Service](#documentation-terms-of-service).\n", "updated_at": null, "cat": "others"}, "others/official-downloads": {"title": "Official Downloads", "description": "Where to download safely.", "content": "Download Hunter products only from official Hunter Domain sources, such as the Downloads page on this website.\n\nOnly the latest available version is provided. Hunter Client is not released yet and is not available for download.\n", "updated_at": null, "cat": "others"}, "others/community-support": {"title": "Community Support", "description": "Where to get help.", "content": "Support is available through the official [Discord server](https://discord.com/invite/Vj32Bd7SSY).\n\nYou can report bugs, request features and macros, and ask questions there. Submitting a request does not guarantee it will be implemented.\n", "updated_at": null, "cat": "others"}}};
+function docsPreview(p){if(p==="/docs")return{categories:DOCS_PREVIEW.categories};var m=/^\/docs\/([^\/]+)$/.exec(p);if(!m)return null;var c=DOCS_PREVIEW.categories.filter(function(k){return k.slug===m[1]})[0];if(!c)return null;return{slug:c.slug,name:c.name,description:c.description,articles:c.articles.map(function(a){return{slug:a.slug,title:a.title,description:a.description,content:DOCS_PREVIEW.articles[c.slug+"/"+a.slug].content,updated_at:null}})}}
+var PUBLIC_API_CACHE_TTLS={"/stats":60000,"/download-stats":60000,"/reviews":60000,"/links":300000,"/docs":600000};
+function publicCacheTtl(path){
+  if(Object.prototype.hasOwnProperty.call(PUBLIC_API_CACHE_TTLS,path))return PUBLIC_API_CACHE_TTLS[path];
+  if(path.indexOf("/docs/")===0)return 600000;
+  if(path==="/downloads")return 60000;
+  return 0;
+}
+function readPublicApiCache(path){
+  try{
+    var raw=localStorage.getItem("hd:public-api:v1:"+path);
+    if(!raw)return null;
+    var saved=JSON.parse(raw);
+    return saved&&saved.data!==undefined&&Number.isFinite(saved.at)?saved:null;
+  }catch(_){return null}
+}
+function writePublicApiCache(path,data){
+  try{localStorage.setItem("hd:public-api:v1:"+path,JSON.stringify({at:Date.now(),data:data}))}catch(_){}
+}
+function api(p,o){
+  o=o||{};
+  if(!API){var q=docsPreview(p);return q?Promise.resolve(q):Promise.reject(new Error("offline"))}
+  var method=String(o.method||"GET").toUpperCase();
+  var ttl=method==="GET"?publicCacheTtl(p):0;
+  var cached=ttl?readPublicApiCache(p):null;
+  if(cached&&Date.now()-cached.at<ttl)return Promise.resolve(cached.data);
+  var controller=(!o.signal&&typeof AbortController!=="undefined")?new AbortController():null;
+  var timer=controller?setTimeout(function(){controller.abort()},12000):null;
+  var options=Object.assign({credentials:"include",cache:"no-store"},o);
+  if(controller)options.signal=controller.signal;
+  return fetch(API+p,options).then(function(r){
+    return r.json().catch(function(){return{} }).then(function(j){
+      if(!r.ok){var err=new Error(j.error||r.status);err.status=r.status;throw err}
+      // Avoid replacing a good stats snapshot with an unavailable/null response.
+      var usable=!(p==="/stats"&&j&&j.total==null);
+      if(ttl&&usable)writePublicApiCache(p,j);
+      if(!usable&&cached)return cached.data;
+      return j;
+    });
+  }).catch(function(error){
+    // If a public endpoint is briefly unavailable, retain the last successful
+    // response across reloads and tabs instead of replacing the page with blanks.
+    if(ttl&&cached)return cached.data;
+    throw error;
+  }).finally(function(){if(timer)clearTimeout(timer)});
+}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function formatChartDate(value){
+  var text=String(value==null?"":value).trim();
+  var iso=/^(\d{4})-(\d{2})-(\d{2})(?:$|T)/.exec(text);
+  if(iso)return iso[2]+"/"+iso[3]+"/"+iso[1];
+  if(/\b\d{4}\b/.test(text)){var date=new Date(text);if(!Number.isNaN(date.getTime()))return String(date.getMonth()+1).padStart(2,"0")+"/"+String(date.getDate()).padStart(2,"0")+"/"+date.getFullYear()}
+  return text||"—";
+}
+function showChartTooltip(tip,event){
+  if(!tip.isConnected)document.body.appendChild(tip);
+  tip.style.display="block";
+  var gap=12,left=event.clientX+gap,top=event.clientY+gap;
+  var maxLeft=Math.max(8,window.innerWidth-tip.offsetWidth-8),maxTop=Math.max(8,window.innerHeight-tip.offsetHeight-8);
+  if(left>maxLeft)left=event.clientX-tip.offsetWidth-gap;
+  if(top>maxTop)top=event.clientY-tip.offsetHeight-gap;
+  tip.style.left=Math.max(8,Math.min(maxLeft,left))+"px";
+  tip.style.top=Math.max(8,Math.min(maxTop,top))+"px";
+}
+function hideChartTooltip(tip){tip.style.display="none";if(tip.parentNode)tip.parentNode.removeChild(tip)}
+function stars(n){return "★".repeat(n)+"☆".repeat(5-n)}
+function note(host,t){if(!host)return;if(/^Loading/i.test(t)){var box=el("div","skeleton-copy");for(var g=0;g<2;g++){var group=el("div","skeleton-copy-group");["wide","mid","wide","short"].forEach(function(size){group.append(el("span","skeleton skeleton-line "+size))});box.append(group)}host.replaceChildren(box)}else host.replaceChildren(el("div","empty",t))}
+var rate=0,sb=$("#starIn");
+for(var s=1;s<=5;s++)(function(s){var b=el("button","","★");b.type="button";b.setAttribute("aria-label",s+" star"+(s>1?"s":""));b.setAttribute("aria-pressed","false");
+  b.onclick=function(){rate=s;[].forEach.call(sb.children,function(c,i){c.setAttribute("aria-pressed",i<s)})};sb.appendChild(b)})(s);
+var reviewsCache=null,reviewsLoadedAt=0,reviewsRequest=null;
+function renderReviews(d){
+  $("#rvTotal").textContent=d.total;$("#rvAvg").textContent=d.total?Number(d.average||0).toFixed(1)+" / 5":"—";
+  if(!Array.isArray(d.items)||!d.items.length)return note($("#rvList"),"No reviews yet. Be the first to write one.");
+  $("#rvList").replaceChildren.apply($("#rvList"),d.items.map(function(r){var c=el("div","card"),h=el("div");
+    var st=el("span","star",stars(r.rating));st.setAttribute("aria-label",r.rating+" out of 5");
+    h.append(el("b","",r.name+" "),st,el("small","","  "+new Date(r.created_at*1000).toLocaleDateString()));c.append(h,el("p","",r.body));return c}));
+}
+function loadReviews(force){
+  if(reviewsRequest)return reviewsRequest;
+  if(reviewsCache&&!force&&Date.now()-reviewsLoadedAt<60000){renderReviews(reviewsCache);return Promise.resolve(reviewsCache)}
+  if(!reviewsCache)note($("#rvList"),"Loading reviews…");
+  reviewsRequest=api("/reviews").then(function(d){reviewsCache=d;reviewsLoadedAt=Date.now();renderReviews(d);return d})
+    .catch(function(){if(!reviewsCache){$("#rvTotal").textContent="—";$("#rvAvg").textContent="—";note($("#rvList"),"Reviews are unavailable right now.")}return null})
+    .then(function(result){reviewsRequest=null;return result});
+  return reviewsRequest;
+}
+$("#rvSend").onclick=function(){var m=$("#rvMsg"),t=$("#rvBody").value.trim();
+  if(!account){location.href="/sign-in";return}
+  if(!rate||t.length<3){m.textContent="Choose a star rating and write at least 3 characters.";return}
+  api("/reviews",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rating:rate,body:t,website:$("#rvHp").value})})
+  .then(function(){m.textContent="Posted.";$("#rvBody").value="";loadReviews(true)})
+  .catch(function(e){m.textContent=e.message==="rate_limited"?"Please wait before posting again.":e.message||"Could not post right now."})};
+function line(host,labels,vals,metric,detailLabels){
+  if(!host)return;
+  labels=Array.isArray(labels)?labels:[];vals=Array.isArray(vals)?vals:[];detailLabels=Array.isArray(detailLabels)?detailLabels:labels;metric=metric||"Count";
+  var cleanValues=[],cleanLabels=[],cleanDetails=[];
+  for(var n=0;n<vals.length;n++){
+    var value=Number(vals[n]);
+    if(Number.isFinite(value)){
+      cleanValues.push(value);
+      cleanLabels.push(String(labels[n]||("Sample "+(n+1))));
+      cleanDetails.push(String(detailLabels[n]||labels[n]||("Sample "+(n+1))));
+    }
+  }
+  vals=cleanValues;labels=cleanLabels;detailLabels=cleanDetails;
+  if(!vals.length)return note(host,"No "+metric.toLowerCase()+" samples yet. A sample will appear when available.");
+  var W=760,H=200,L=34,B=22,T=8,R=8,mx=Math.max.apply(null,vals.concat(1)),ns="http://www.w3.org/2000/svg";
+  var X=function(i){return vals.length===1?(W+L-R)/2:L+i*(W-L-R)/(vals.length-1)},Y=function(v){return T+(H-T-B)*(1-v/mx)};
+  var svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("role","img");svg.setAttribute("aria-label","Interactive line chart. Move the pointer across the chart to inspect values.");
+  function add(t,a,x){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;svg.appendChild(e);return e}
+  [0,.5,1].forEach(function(f){var y=Y(mx*f);add("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"var(--line)"});add("text",{x:L-6,y:y+3,"text-anchor":"end"},Math.round(mx*f))});
+  var ticks=vals.length===1?[0]:[0,Math.floor((vals.length-1)/2),vals.length-1].filter(function(v,i,a){return a.indexOf(v)===i});
+  ticks.forEach(function(i){add("text",{x:X(i),y:H-6,"text-anchor":vals.length===1?"middle":(i?(i===vals.length-1?"end":"middle"):"start")},labels[i])});
+  if(vals.length>1)add("polyline",{points:vals.map(function(v,i){return X(i)+","+Y(v)}).join(" "),fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-linejoin":"round"});
+  vals.forEach(function(v,i){add("circle",{cx:X(i),cy:Y(v),r:vals.length>40?0:(vals.length===1?4:2.5),fill:"var(--accent)"})});
+  var crossX=add("line",{x1:X(0),x2:X(0),y1:T,y2:H-B,stroke:"var(--muted)","stroke-dasharray":"4 4","stroke-width":1,visibility:"hidden"});
+  var crossY=add("line",{x1:L,x2:W-R,y1:Y(vals[0]),y2:Y(vals[0]),stroke:"var(--muted)","stroke-dasharray":"4 4","stroke-width":1,visibility:"hidden"});
+  var dot=add("circle",{cx:X(0),cy:Y(vals[0]),r:4,fill:"var(--accent)",stroke:"var(--panel)","stroke-width":2,visibility:"hidden"});
+  var tip=el("div","chart-tip");host.appendChild(svg);
+  svg.addEventListener("pointermove",function(e){var rect=svg.getBoundingClientRect();if(!rect.width)return;var px=(e.clientX-rect.left)/rect.width*W;var ratio=Math.max(0,Math.min(1,(px-L)/(W-L-R)));var i=vals.length===1?0:Math.round(ratio*(vals.length-1));
+    crossX.setAttribute("x1",X(i));crossX.setAttribute("x2",X(i));crossX.setAttribute("visibility","visible");
+    crossY.setAttribute("y1",Y(vals[i]));crossY.setAttribute("y2",Y(vals[i]));crossY.setAttribute("visibility","visible");
+    dot.setAttribute("cx",X(i));dot.setAttribute("cy",Y(vals[i]));dot.setAttribute("visibility","visible");
+    tip.textContent="Date: "+formatChartDate(detailLabels[i])+"\n"+metric+": "+vals[i].toLocaleString();showChartTooltip(tip,e);
+  });
+  svg.addEventListener("pointerleave",function(){crossX.setAttribute("visibility","hidden");crossY.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden");hideChartTooltip(tip)});
+  host.replaceChildren(svg);
+}
+function loadStats(){var C=[["total","Total members"],["today","Joined today"],["week","Joined this week"],["month","Joined this month"],["online","Online now"]];
+  function cards(d){$("#stCards").replaceChildren.apply($("#stCards"),C.map(function(c){var s=el("div","stat"),v=d?d[c[0]]:null;s.append(el("b","",v==null?"—":v),el("span","",c[1]));return s}))}
+  if(!$("#stCards").childElementCount)$("#stCards").innerHTML='<span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span>';
+  api("/stats").then(function(d){cards(d);var joins=d.joins||{},online=d.online_series||{};line($("#chJoins"),joins.labels||[],joins.values||[],"Join",joins.date_labels||joins.labels||[]);var onlineValues=Array.isArray(online.values)?online.values:[];var onlineLabels=Array.isArray(online.labels)?online.labels:[];if(!onlineValues.length&&d.online!=null){onlineLabels=["Now"];onlineValues=[d.online]}line($("#chOnline"),onlineLabels,onlineValues,"Online",online.date_labels||online.labels||[])})
+  .catch(function(){cards(null);note($("#chJoins"),"Unavailable right now.");note($("#chOnline"),"Unavailable right now.")})}
+function loadDownloadStats(){
+  var host=$("#dlCards");if(host&&!host.childElementCount)host.innerHTML='<span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span><span class="skeleton skeleton-card"></span>';
+  api("/download-stats").then(function(d){var items=[["total","Total downloads"],["week","This week"],["today","Today"],["month","This month"]];
+    host.replaceChildren.apply(host,items.map(function(c){var box=el("div","stat");box.append(el("b","",Number(d[c[0]]||0).toLocaleString()),el("span","",c[1]));return box}));
+    line($("#dlChart"),d.daily.labels,d.daily.values,"Downloads",d.daily.date_labels||d.daily.labels);line($("#dlWeekChart"),d.week_daily.labels,d.week_daily.values,"Downloads",d.week_daily.date_labels||d.week_daily.labels);
+    var projects=Array.isArray(d.projects)?d.projects:[];var top=$("#dlTopProjects");
+    if(!projects.length)note(top,"No tracked downloads yet.");else top.replaceChildren.apply(top,projects.map(function(x,i){var r=el("div","profile-stat");r.append(el("b","",(i+1)+". "+x.title),el("span","",Number(x.total||0).toLocaleString()));return r}));
+  }).catch(function(){host.replaceChildren.apply(host,[["Total downloads"],["This week"],["Today"],["This month"]].map(function(c){var b=el("div","stat");b.append(el("b","","—"),el("span","",c[0]));return b}));note($("#dlChart"),"Download analytics are unavailable right now.");note($("#dlWeekChart"),"Download analytics are unavailable right now.");note($("#dlTopProjects"),"Project totals are unavailable right now.")});
+}
+function loadLinks(){note($("#lkList"),"Loading links…");api("/links").then(function(d){
+  if(!d.items.length)return note($("#lkList"),"No links added yet.");
+  $("#lkList").replaceChildren.apply($("#lkList"),d.items.filter(function(l){return /^https:\/\//.test(l.url)}).map(function(l){
+    var a=el("a","card lk");a.href=l.url;a.target="_blank";a.rel="noopener noreferrer";
+    a.innerHTML='<svg class="i"><use href="#links"/></svg>';var t=el("div");t.append(el("b","",l.name),el("br"),el("small","",l.description));a.appendChild(t);return a}));
+}).catch(function(){note($("#lkList"),"Links are unavailable right now.")})}
+/* ---- documentation: category tabs, article list, safe Markdown renderer (text only) ---- */
+function mdInline(t,host){var re=/`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g,last=0,m;
+  while((m=re.exec(t))){if(m.index>last)host.append(t.slice(last,m.index));
+    if(m[1]!=null)host.append(el("code","",m[1]));else if(m[2]!=null)host.append(el("strong","",m[2]));
+    else if(/^https:\/\//.test(m[4])||/^#[a-z0-9-]+$/.test(m[4])){var a=el("a","",m[3]);a.href=m[4];if(m[4][0]!=="#"){a.target="_blank";a.rel="noopener noreferrer"}host.append(a)}
+    else host.append(m[3]);
+    last=re.lastIndex}
+  if(last<t.length)host.append(t.slice(last))}
+function mdCells(r){return r.replace(/^\s*\||\|\s*$/g,"").split("|").map(function(s){return s.trim()})}
+function md(src,sh){var out=document.createDocumentFragment(),L=src.replace(/\r/g,"").split("\n"),i=0,l,h;
+  while(i<L.length){l=L[i];
+    if(/^\s*$/.test(l)){i++;continue}
+    if(/^```/.test(l)){var b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;var pre=el("pre"),cd=el("code","",b.join("\n"));pre.append(cd);out.append(pre);continue}
+    if((h=/^(#{2,4})\s+(.*)$/.exec(l))){var e=el("h"+(h[1].length+(sh||0)));mdInline(h[2],e);out.append(e);i++;continue}
+    var isU=/^\s*[-*]\s+/,isO=/^\s*\d+\.\s+/;
+    if(isU.test(l)||isO.test(l)){var rx=isO.test(l)?isO:isU,ls=el(rx===isO?"ol":"ul");while(i<L.length&&rx.test(L[i])){var li=el("li");mdInline(L[i].replace(/^\s*(?:[-*]|\d+\.)\s+/,""),li);ls.append(li);i++}out.append(ls);continue}
+    if(/^\|/.test(l)&&i+1<L.length&&/^\|[\s:|-]+\|?\s*$/.test(L[i+1])){var hd=mdCells(l),tb=el("table"),th=el("thead"),tr=el("tr");hd.forEach(function(c){var x=el("th");mdInline(c,x);tr.append(x)});th.append(tr);tb.append(th);i+=2;
+      var bd=el("tbody");while(i<L.length&&/^\|/.test(L[i])){var r=el("tr");mdCells(L[i]).forEach(function(c){var x=el("td");mdInline(c,x);r.append(x)});bd.append(r);i++}tb.append(bd);var w=el("div","tw");w.append(tb);out.append(w);continue}
+    var p=[L[i++]];while(i<L.length&&!/^\s*$/.test(L[i])&&!/^(#{2,4}\s|```|\|)/.test(L[i])&&!isU.test(L[i])&&!isO.test(L[i]))p.push(L[i++]);
+    var pe=el("p");mdInline(p.join(" "),pe);out.append(pe)}
+  return out}
+var DC=null,DA={},docIndexRequest=null,docRequests={};
+function dcDate(t){return t?new Date(t*1000).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):""}
+var dcClosed=false,dcTok=0,dcLink=nav.querySelector('a[data-p="documentation"]'),stLink=nav.querySelector('a[data-p="statistics"]');
+function dcSide(){var on=routeKey().split("--")[0].split("-")[0]==="documentation"&&!dcClosed;nav.classList.toggle("docs-open",on);dcLink.setAttribute("aria-expanded",on)}
+dcLink.addEventListener("click",function(e){var col=$("#side").parentNode.classList.contains("collapsed"),here=routeKey().split("--")[0].split("-")[0]==="documentation";
+  if(col&&!MQ.matches)side(true);
+  if(here){e.preventDefault();dcClosed=col?false:!dcClosed;dcSide();statsSide()}else dcClosed=false});
+function statsSide(){var route=routeKey(),on=route.indexOf("statistics")===0&&!statsClosed;nav.classList.toggle("stats-open",on);stLink.setAttribute("aria-expanded",String(on))}
+stLink.addEventListener("click",function(e){var col=$("#side").parentNode.classList.contains("collapsed"),here=routeKey().indexOf("statistics")===0;if(col&&!MQ.matches)side(true);if(here){e.preventDefault();statsClosed=col?false:!statsClosed;statsSide()}else statsClosed=false});
+var MQ=matchMedia("(max-width:900px)"),sideEl=$("#side"),scrim=$("#scrim"),mb=$("#menuBtn");
+function drawer(o){sideEl.classList.toggle("open",o);scrim.classList.toggle("show",o);mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Close menu":"Open menu")}
+mb.onclick=function(){drawer(!sideEl.classList.contains("open"))};scrim.onclick=function(){drawer(false)};
+addEventListener("keydown",function(e){if(e.key==="Escape")drawer(false)});
+nav.addEventListener("click",function(e){var a=e.target.closest("a");if(a&&a!==dcLink)drawer(false)});
+MQ.addEventListener("change",function(){drawer(false)});
+function dcNav(cats,cat){var sd=$("#dcSub .dsi");
+  sd.replaceChildren.apply(sd,cats.map(function(c){var a=el("a","",c.name);a.href=routePath("documentation-"+c.slug);if(cat&&c.slug===cat.slug)a.setAttribute("aria-current","page");return a}))}
+function dcRender(){var host=$("#dcBody"),cats=DC||[],tk=++dcTok;
+  var r=routeKey().slice("documentation-".length).split("--"),cs=r[0],as=r[1];
+  var cat=cats.filter(function(c){return c.slug===cs})[0]||(cs?null:cats[0]);
+  dcNav(cats,cat);dcSide();
+  if(!cats.length)return note(host,"No documentation has been published yet.");
+  if(!cat)return note(host,"That document does not exist.");
+  function show(c){var d=el("article","doc");d.append(el("h2","dct",c.name));if(c.description)d.append(el("p","sub",c.description));
+    if(!c.articles.length)d.append(el("div","empty","Nothing has been published in this category yet."));
+    c.articles.forEach(function(a){var solo=c.articles.length===1&&a.title===c.name,s=el("section","dsec"+(solo?" dsolo":""));s.id="s-"+a.slug;
+      if(!solo)s.append(el("h3","dsub",a.title));
+      var b=el("div","dbody");b.append(md(a.content,solo?1:2));s.append(b);
+      if(a.updated_at)s.append(el("p","dup","Last updated "+dcDate(a.updated_at)));d.append(s)});
+    host.replaceChildren(d);var t=as&&document.getElementById("s-"+as);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
+  if(DA[cat.slug])return show(DA[cat.slug]);
+  note(host,"Loading documentation...");
+  getDocCategory(cat.slug).then(function(c){if(tk===dcTok)show(c)}).catch(function(){if(tk===dcTok)note(host,"This document could not be loaded.")})}
+function loadDocIndex(){if(DC)return Promise.resolve(DC);if(docIndexRequest)return docIndexRequest;
+  docIndexRequest=api("/docs").then(function(d){DC=Array.isArray(d.categories)?d.categories:[];return DC}).finally(function(){docIndexRequest=null});return docIndexRequest}
+function getDocCategory(slug){if(DA[slug])return Promise.resolve(DA[slug]);if(docRequests[slug])return docRequests[slug];
+  docRequests[slug]=api("/docs/"+slug).then(function(c){DA[slug]=c;return c}).finally(function(){delete docRequests[slug]});return docRequests[slug]}
+function preloadDocs(){loadDocIndex().then(function(cats){var i=0;function next(){if(i>=cats.length)return;var slug=cats[i++].slug;getDocCategory(slug).catch(function(){}).then(next)}next()}).catch(function(){})}
+function loadDocs(){if(DC)return dcRender();note($("#dcBody"),"Loading documentation...");
+  loadDocIndex().then(function(){dcRender()}).catch(function(){dcNav([],null);note($("#dcBody"),"Documentation is unavailable right now.")})}
+function onRoute(){dcSide();statsSide();var h=routeKey();if(h==="reviews"){loadReviews();syncGuestAccess()}if(h==="statistics"||h==="statistics-server")loadStats();if(h==="statistics-downloads")loadDownloadStats();if(h==="links")loadLinks();if(h.indexOf("documentation")===0)loadDocs();if(h==="profile"&&account)renderProfile(account);}
+function normalizeAppPath(path){var clean=String(path||"/").replace(/\\/g,"/").replace(/\/+$/g,"");return clean||"/";}
+function isAppPath(path){path=normalizeAppPath(path);return path==="/"||path==="/home"||path==="/reviews"||path==="/statistics"||path==="/statistics/server"||path==="/statistics/downloads"||path==="/premium"||path==="/downloads"||path==="/links"||path==="/profile"||path==="/documentation"||path.indexOf("/documentation/")===0;}
+function renderCurrentRoute(){route();onRoute();syncGuestAccess();}
+document.addEventListener("click",function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target&&a.target!=="_self"||a.hasAttribute("download"))return;
+  var url;try{url=new URL(a.href,location.href)}catch(_){return;}
+  if(url.origin!==location.origin)return;
+  var nextPath=normalizeAppPath(url.pathname),currentPath=normalizeAppPath(location.pathname);
+  if(!isAppPath(nextPath))return;
+  // Treat /reviews and /reviews/ as the same route: clicking an active tab must never reload the document.
+  if(nextPath===currentPath&&url.search===location.search){e.preventDefault();return;}
+  e.preventDefault();history.pushState({},"",nextPath+url.search+url.hash);window.scrollTo(0,0);renderCurrentRoute();
+});
+addEventListener("popstate",function(){renderCurrentRoute();});
+addEventListener("pageshow",function(e){if(e.persisted){loadAccount();renderCurrentRoute()}});
+addEventListener("hashchange",onRoute);
+onRoute();
+// Warm documentation index and article payloads in the background so the first
+// visit to Documentation is immediate rather than a sequence of visible waits.
+preloadDocs();
+setInterval(function(){var h=routeKey();if(h==="statistics"||h==="statistics-server")loadStats();if(h==="statistics-downloads")loadDownloadStats()},30*60*1000);
+
+/* ---- home theme vibes ---- */
+var CFG={snowfall:[["snow",130]],rain:[["rain",260]],cosmic:[["star",160]],inferno:[["flame",9],["smoke",9],["ember",110]],fog:[["fog",12]]};
+var cv=document.createElement("canvas");cv.id="fx";cv.setAttribute("aria-hidden","true");document.body.appendChild(cv);
+var cx=cv.getContext("2d"),ps=[],rp=[],raf=0,last=0;
+var spr=document.createElement("canvas");spr.width=spr.height=32;
+(function(){var c=spr.getContext("2d"),g=c.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.45,"rgba(255,255,255,.7)");g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(0,0,32,32)})();
+function fit(){cv.width=innerWidth;cv.height=innerHeight}addEventListener("resize",fit);fit();
+function mk(k,init){var W=cv.width,H=cv.height,R=Math.random,d=R(),p={k:k,x:R()*W,y:R()*H,p:R()*6.28,a:1,r:1,v:0,s:1,vx:0,vy:0,c:"255,255,255",l:0,g:H};
+  if(k==="snow"){p.r=2+d*5;p.v=25+d*75;p.s=.4+R()*.8;p.a=.3+d*.6;p.l=10+d*20;if(!init)p.y=-10}
+  else if(k==="rain"){p.l=14+R()*20;p.v=700+R()*500;p.a=.2+R()*.4;p.x=R()*(W+300);p.g=H-R()*45;if(!init)p.y=-40}
+  else if(k==="star"){p.r=.4+R()*1.3;p.s=.8+R()*2;p.v=3+R()*5;p.c=R()<.3?"200,170,255":"255,255,255"}
+  else if(k==="ember"){p.r=.8+R()*2;p.v=40+R()*100;p.s=1+R()*2;p.c=["255,130,40","255,80,30","255,190,70"][Math.floor(R()*3)];if(!init)p.y=H+10}
+  else if(k==="flame"){p.r=110+R()*110;p.s=2+R()*3}
+  else{var sm=k==="smoke";p.k="blob";p.a=sm?.09:.10+R()*.08;p.r=sm?70+R()*90:220+R()*220;p.vx=sm?R()*10-5:(R()<.5?-1:1)*(14+R()*30);p.vy=sm?-(10+R()*16):R()*6-3;p.c=sm?"130,100,95":"200,215,225"}
+  return p}
+function dot(p,r,col,a){cx.fillStyle="rgba("+col+","+a+")";cx.beginPath();cx.arc(p.x,p.y,r,0,6.283);cx.fill()}
+function frame(t){var dt=Math.min(.05,Math.max(0,(t-last)/1000)),W=cv.width,H=cv.height;last=t;cx.clearRect(0,0,W,H);
+  ps.forEach(function(p){var k=p.k;
+    if(k==="snow"){p.y+=p.v*dt;p.p+=p.s*dt;p.x+=Math.sin(p.p)*p.l*dt;if(p.y>H+10)Object.assign(p,mk(k,0));if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;cx.globalAlpha=p.a;cx.drawImage(spr,p.x-p.r,p.y-p.r,p.r*2,p.r*2);cx.globalAlpha=1}
+    else if(k==="rain"){p.y+=p.v*dt;p.x-=p.v*.2*dt;if(p.y>=p.g){if(Math.random()<.5&&rp.length<70)rp.push({x:p.x,y:p.g,t:0});Object.assign(p,mk(k,0))}cx.strokeStyle="rgba(175,205,255,"+p.a+")";cx.lineWidth=1.1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+p.l*.2,p.y-p.l);cx.stroke()}
+    else if(k==="star"){p.p+=p.s*dt;p.y+=p.v*dt;if(p.y>H)p.y=0;dot(p,p.r,p.c,.25+.75*(.5+.5*Math.sin(p.p)))}
+    else if(k==="ember"){p.y-=p.v*dt;p.p+=p.s*dt;p.x+=Math.sin(p.p)*24*dt;if(p.y<-10)Object.assign(p,mk(k,0));var a=Math.max(0,Math.min(1,p.y/H))*.95*(.65+.35*Math.sin(p.p*3));dot(p,p.r*3.2,p.c,a*.16);dot(p,p.r,p.c,a)}
+    else if(k==="flame"){p.p+=p.s*dt;p.x+=Math.sin(p.p*.5)*30*dt;var fy=H+30-22*Math.abs(Math.sin(p.p*.7)),fa=.17+.09*Math.sin(p.p*1.9+1),gf=cx.createRadialGradient(p.x,fy,0,p.x,fy,p.r);
+      gf.addColorStop(0,"rgba(255,150,50,"+fa+")");gf.addColorStop(.5,"rgba(255,70,20,"+fa*.55+")");gf.addColorStop(1,"rgba(255,40,10,0)");cx.globalCompositeOperation="lighter";cx.fillStyle=gf;cx.fillRect(p.x-p.r,fy-p.r,p.r*2,p.r*2);cx.globalCompositeOperation="source-over"}
+    else{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.vx>0&&p.x>W+p.r)p.x=-p.r;if(p.vx<0&&p.x<-p.r)p.x=W+p.r;if(p.vy<0&&p.y<-p.r)p.y=H+p.r;if(p.vy>0&&p.y>H+p.r)p.y=-p.r;
+      var gr=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);gr.addColorStop(0,"rgba("+p.c+","+p.a+")");gr.addColorStop(1,"rgba("+p.c+",0)");cx.fillStyle=gr;cx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2)}});
+  rp=rp.filter(function(r){r.t+=dt;if(r.t>.55)return false;var q=r.t/.55;cx.strokeStyle="rgba(175,205,255,"+.35*(1-q)+")";cx.lineWidth=1;cx.beginPath();cx.ellipse(r.x,r.y,2+q*14,1+q*4,0,0,6.283);cx.stroke();return true});
+  raf=requestAnimationFrame(frame)}
+function vibe(v){if(v==="snow")v="snowfall";if(!CFG[v])v="none";root.dataset.vibe=v;put("vibe",v);
+  document.querySelectorAll("#vibeSeg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});
+  cancelAnimationFrame(raf);cx.clearRect(0,0,cv.width,cv.height);ps=[];rp=[];
+  if(CFG[v]){CFG[v].forEach(function(c){for(var i=0;i<c[1];i++)ps.push(mk(c[0],1))});last=performance.now();raf=requestAnimationFrame(frame)}}
+$("#vibeSeg").onclick=function(e){if(e.target.dataset.v)vibe(e.target.dataset.v)};vibe(get("vibe","none"));
+
+var g=$("#glow"),x=0,y=0,q=false;
+addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;x=e.clientX;y=e.clientY;g.style.opacity=1;
+  if(!q){q=true;requestAnimationFrame(function(){g.style.transform="translate("+x+"px,"+y+"px)";q=false})}},{passive:true});
+document.addEventListener("pointerleave",function(){g.style.opacity=0});
+syncGuestAccess();
+loadAccount().then(function(){if(routeKey()==="profile"){if(account)renderProfile(account);else renderGuestProfile()}if(routeKey()==="reviews")syncGuestAccess();if(window.HDDownloads&&routeKey()==="downloads")window.HDDownloads.load(true);syncGuestAccess()});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* Icon-nudge hover — framework-agnostic, animates ONLY transform.
+   Usage: add data-nudge="right" (forward links) or data-nudge="down" (downloads) to any button/link.
+   The arrow is a ::after pseudo-element, so it survives textContent/innerHTML rewrites of the label.
+   Only the icon moves: it is a fixed-size flex item, and transforms never affect layout,
+   so the label never shifts and the button's size never changes. */
+[data-nudge]{
+  --nudge-distance:4px;
+  --nudge-duration:150ms;
+  --nudge-ease:cubic-bezier(.25,1,.5,1);
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+}
+[data-nudge]::after{
+  content:"";flex:none;width:1em;height:1em;
+  background-color:currentColor;           /* follows every theme's text colour */
+  -webkit-mask:var(--nudge-icon) center/contain no-repeat;
+          mask:var(--nudge-icon) center/contain no-repeat;
+  transform:translate3d(0,0,0);
+  /* same duration + curve on the base state => identical, symmetric return on leave */
+  transition:transform var(--nudge-duration) var(--nudge-ease);
+  pointer-events:none;
+}
+[data-nudge="right"]{--nudge-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
+[data-nudge="down"]{--nudge-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E")}
+
+/* hover only on real hover devices (no sticky hover on touch); keyboard focus gets the same cue */
+@media (hover:hover) and (pointer:fine){
+  [data-nudge="right"]:hover::after{transform:translate3d(var(--nudge-distance),0,0)}
+  [data-nudge="down"]:hover::after{transform:translate3d(0,var(--nudge-distance),0)}
+}
+[data-nudge="right"]:focus-visible::after{transform:translate3d(var(--nudge-distance),0,0)}
+[data-nudge="down"]:focus-visible::after{transform:translate3d(0,var(--nudge-distance),0)}
+
+/* disabled / unavailable buttons never nudge */
+[data-nudge]:disabled::after,[data-nudge][aria-disabled="true"]::after{transform:none!important}
+
+@media (prefers-reduced-motion:reduce){[data-nudge]::after{transition:none}}
+
+/* "Retry" state of the guest button is not a forward action: no arrow */
+[data-nudge][data-action="retry"]::after{display:none}
