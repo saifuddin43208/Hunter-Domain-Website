@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<title>Sign In · Hunter Domain</title>
+<link rel="icon" type="image/webp" href="/assets/hunter-domain-logo.webp">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0b0b0b;--text:#ededed;--muted:#8d8d8d;--line:#2a2a2a;--grid:rgba(255,255,255,.08);--glow:rgba(255,255,255,.07);--accent:#fff;--accent-ink:#000;--font:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{min-height:100%;font-size:100%;background:var(--bg)}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--text);font:400 .94rem/1.55 var(--font)}
+
+button,input{font:inherit}.auth-card{position:relative;z-index:2;transform:none;transform-origin:center;width:min(100%,440px);padding:30px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 18px 60px rgba(0,0,0,.35);text-align:center}.logo{display:block;width:84px;height:84px;object-fit:contain;margin:0 auto 14px}h1{font-size:1.35rem;margin:0 0 22px;font-weight:650}h2{font-size:1.05rem;margin:0 0 8px}.sub{color:var(--muted);font-size:.84rem;margin:0 0 20px}.field{text-align:left;margin:16px 0 10px}.field label{display:block;color:var(--muted);font-size:.82rem;margin:10px 0 5px}.field input{width:100%;min-height:44px;padding:10px 12px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:7px;outline:none}.field input:focus{border-color:var(--text)}.btn{display:block;width:100%;min-height:44px;margin-top:9px;padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--text);cursor:pointer}.or-divider{display:flex;align-items:center;gap:12px;margin:14px 0 6px;color:var(--muted);font-size:.78rem}.or-divider:before,.or-divider:after{content:"";height:1px;flex:1;background:var(--line)}.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.btn:disabled{opacity:.55;cursor:wait}.link{display:inline-block;margin-top:14px;color:var(--muted);font-size:.82rem;text-decoration:none}.link:hover{color:var(--text);text-decoration:underline}.msg{display:block;min-height:1.6em;margin-top:13px;color:var(--muted);font-size:.81rem}.msg.err{color:#e28e8e}.back-home{position:fixed;top:20px;left:22px;z-index:2;color:var(--muted);font-size:.82rem;text-decoration:none}.back-home:hover{color:var(--text)}.password-wrap{position:relative;display:flex;width:100%}.password-wrap input{padding-right:48px!important}.password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:38px;height:36px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer;font-size:1.05rem;line-height:1}.password-toggle:hover{background:rgba(255,255,255,.08);color:var(--text)}.password-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.skeleton{display:block;position:relative;overflow:hidden;background:var(--line);border-radius:6px;opacity:.62}.skeleton:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:none;animation:shimmer 1.35s infinite}@keyframes shimmer{to{transform:translateX(100%)}}.skeleton-line{height:12px;margin:12px 0}.skeleton-line.wide{width:86%}.skeleton-line.mid{width:62%}.skeleton-line.short{width:38%}.auth-loading-copy{display:grid;gap:8px;margin:10px 0 16px}.auth-loading-copy .skeleton-line{margin:0;height:11px}.auth-loading{padding:8px 0 14px}.btn[aria-busy="true"]{opacity:.7;cursor:wait}.btn[aria-busy="true"]::after{content:"";display:inline-block;width:12px;height:12px;margin-left:9px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-2px;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.password-wrap{position:relative;display:block;width:100%;overflow:visible}.password-wrap input{display:block;width:100%;padding-right:54px!important}.password-toggle{z-index:5;right:6px;width:40px;height:36px;padding:0;appearance:none;-webkit-appearance:none;line-height:1;color:var(--muted);background:transparent;opacity:1}@media(prefers-reduced-motion:reduce){.skeleton:after,.btn[aria-busy="true"]::after{animation:none}}.password-toggle svg.i{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.password-toggle:hover{color:var(--text)}
+[hidden]{display:none!important}@media(max-width:480px){.auth-card{padding:24px 18px}.back-home{top:12px;left:14px}}
+
+
+/* Compact, phone-friendly sign-in layout */
+html{min-width:320px;-webkit-text-size-adjust:100%;}
+body{min-width:320px;min-height:100svh;overflow-x:hidden;padding:clamp(14px,4vw,28px)}
+
+.auth-card{transform:none!important;width:min(100%,440px);max-width:100%;padding:clamp(20px,5vw,30px);border:0;border-radius:8px;background:var(--panel);box-shadow:none}
+.field input,.btn{max-width:100%;min-width:0;border-radius:6px}
+.or-divider:before,.or-divider:after{display:none}
+@media(max-width:480px){
+  body{place-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px))}
+  .auth-card{width:100%;padding:22px 16px}
+  .back-home{top:calc(10px + env(safe-area-inset-top,0px));left:14px}
+  .logo{width:72px;height:72px;margin-bottom:12px}
+}
+#particles-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:transparent}
+#particles-bg .particles-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+
+/* BranchedMenu-inspired sidebar/tab navigation skin; original labels and icons stay intact. */
+#nav.branched-menu{
+  --bm-ink:var(--text);--bm-accent:var(--accent);--bm-line:var(--line);
+  position:relative;display:flex;flex-direction:column;gap:2px;
+  width:100%;max-width:100%;padding:6px 0 8px 14px;margin-top:10px;
+  letter-spacing:-.015em;overflow:visible;
+}
+#nav.branched-menu::before{
+  content:"";position:absolute;top:8px;bottom:2px;left:0;width:2px;border-radius:1px;
+  background:linear-gradient(to bottom,var(--bm-line) 0%,var(--bm-line) 66%,transparent 100%);
+  pointer-events:none;
+}
+#nav.branched-menu::after{
+  content:"";position:absolute;top:var(--bm-marker-y,8px);left:0;z-index:2;width:2px;height:16px;
+  border-radius:1px;background:var(--bm-accent);opacity:var(--bm-marker-visible,0);
+  transition:top 220ms cubic-bezier(.23,1,.32,1),opacity 150ms ease;pointer-events:none;
+}
+#nav.branched-menu>a{
+  position:relative;display:flex;align-items:center;justify-content:flex-start;gap:10px;
+  width:100%;height:38px;min-height:38px;margin:0;padding:0 9px;border:0;border-radius:7px;
+  color:var(--muted);background:transparent;text-decoration:none;font:inherit;font-size:.9rem;
+  font-weight:500;white-space:nowrap;cursor:pointer;box-shadow:none;transition:color 200ms ease,background 160ms ease;
+}
+#nav.branched-menu>a:hover,#nav.branched-menu>a:focus-visible{color:var(--text);background:rgba(255,255,255,.045)}
+#nav.branched-menu>a[aria-current="page"]{color:var(--text);background:rgba(255,255,255,.035);box-shadow:none;font-weight:600}
+#nav.branched-menu>a[aria-expanded="true"]{color:var(--text)}
+#nav.branched-menu .dsubs{
+  margin:0 0 2px 17px;padding:5px 0 5px 10px;border-left:1px solid var(--bm-line);
+  border-radius:0;min-width:0;
+}
+#nav.branched-menu .dsi{display:flex;flex-direction:column;gap:1px;padding:0;border:0;overflow:visible}
+#nav.branched-menu .dsi a{
+  position:relative;display:flex;align-items:center;min-height:34px;height:34px;width:100%;
+  padding:0 8px;border:0;border-radius:7px;background:transparent;color:var(--muted);
+  font:inherit;font-size:.82rem;text-decoration:none;white-space:nowrap;transition:color 180ms ease,background 150ms ease;
+}
+#nav.branched-menu .dsi a::before{
+  content:"";position:absolute;left:-11px;top:50%;width:10px;height:calc(50% + 1px);
+  border-left:1px solid var(--bm-line);border-bottom:1px solid var(--bm-line);
+  border-radius:0 0 0 8px;transform:translateY(-50%);pointer-events:none;
+}
+#nav.branched-menu .dsi a:hover{color:var(--text);background:rgba(255,255,255,.045)}
+#nav.branched-menu .dsi a[aria-current="page"]{color:var(--bm-accent);background:rgba(255,255,255,.055);font-weight:600}
+#nav.branched-menu .dchev{margin-left:auto;opacity:.65}
+.collapsed #nav.branched-menu .dsubs{display:none!important}
+@media(prefers-reduced-motion:reduce){#nav.branched-menu::after,#nav.branched-menu>a,#nav.branched-menu .dsi a{transition:none}}
+
+/* SpecularButton-inspired glass face and cursor-following edge light. */
+button.specular-button{
+  --sb-tint:#fff;--sb-tint-opacity:.04;--sb-text-color:#f5f5f5;
+  --sb-level:.4;--sb-angle:28deg;
+  position:relative;isolation:isolate;overflow:visible;border-radius:var(--sb-radius,8px)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  color:var(--sb-text-color)!important;background:rgba(255,255,255,.04)!important;
+  background-image:none!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  -webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .25s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+button.specular-button::after{
+  content:"";position:absolute;inset:-1px;z-index:3;padding:1.1px;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(from calc(var(--sb-angle) - 12deg),
+    transparent 0deg,rgba(255,255,255,.08) 8deg,rgba(255,255,255,.72) 14deg,
+    rgba(255,255,255,.14) 21deg,transparent 28deg,transparent 168deg,
+    rgba(255,255,255,.06) 174deg,rgba(255,255,255,.34) 180deg,
+    rgba(255,255,255,.05) 188deg,transparent 196deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  opacity:min(1,var(--sb-level));filter:drop-shadow(0 0 5px rgba(255,255,255,.24));
+  transition:opacity .18s ease;
+}
+button.specular-button:active:not(:disabled){transform:scale(.97)!important}
+button.specular-button:focus-visible{outline:2px solid rgba(255,255,255,.55)!important;outline-offset:3px!important}
+button.specular-button:disabled{opacity:.5;cursor:not-allowed}
+button.specular-button:disabled::after{opacity:.08}
+@media(hover:hover) and (pointer:fine){button.specular-button:hover:not(:disabled){border-color:rgba(255,255,255,.2)!important;box-shadow:0 12px 28px -14px rgba(0,0,0,.6),0 0 16px rgba(255,255,255,.045)!important}}
+@media(prefers-reduced-motion:reduce){button.specular-button,button.specular-button::after{transition:none!important}button.specular-button:active:not(:disabled){transform:none!important}}
+
+</style>
+</head>
+<body>
+<a class="back-home" href="/home">← Back to Hunter Domain</a>
+<main class="auth-card">
+  <img class="logo" src="/assets/hunter-domain-logo.webp" alt="Hunter Domain logo">
+  <h1>Hunter Domain</h1>
+  <section id="discordPanel">
+    <h2>Sign-In</h2>
+    <p class="sub">Continue with Discord to access your Hunter Domain account.</p>
+    <button class="btn primary" id="discordLogin" type="button">Continue With Discord</button>
+    <div class="or-divider" role="separator" aria-label="or">OR</div>
+    <button class="btn" id="guestContinue" type="button">Continue as Guest</button>
+    <small class="msg" id="discordMsg" role="status"></small>
+  </section>
+  <section id="passwordPanel" hidden>
+    <div id="pendingSkeleton" class="auth-loading auth-loading-copy" hidden aria-live="polite"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line mid"></span><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line short"></span></div>
+    <h2 id="passwordHeading">Sign-In</h2>
+    <p class="sub" id="passwordIntro">Enter your Hunter Domain password to continue.</p>
+    <div class="field">
+      <label for="newPassword">Password</label>
+      <span class="password-wrap"><input id="newPassword" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="At least 12 characters"><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><svg class="i password-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span>
+      <div id="confirmPasswordWrap" hidden><label for="confirmPassword">Confirm password</label><span class="password-wrap"><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Retype your password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><svg class="i password-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span></div>
+    </div>
+    <button class="btn primary" id="passwordSubmit" type="button">Sign In</button>
+    <button class="btn" id="forgotLink" type="button" hidden>Forgot password?</button>
+    <a class="link" href="/home">Return to Hunter Domain</a>
+    <small class="msg" id="passwordMsg" role="status"></small>
+  </section>
+  <section id="forgotPanel" hidden>
+    <h2>Reset Password</h2>
+    <p class="sub">Request a code and the Hunter Domain bot will send it to your Discord DMs. The code expires after 1 minute.</p>
+    <button class="btn" id="sendCode" type="button">Send Code to Discord</button>
+    <div class="field" id="resetFields" hidden>
+      <label for="resetCode">6-digit code</label>
+      <input id="resetCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000">
+      <label for="resetPassword">New password</label>
+      <span class="password-wrap"><input id="resetPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="At least 12 characters"><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><svg class="i password-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span>
+      <label for="resetConfirm">Confirm new password</label>
+      <span class="password-wrap"><input id="resetConfirm" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Retype your password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false" title="Show password"><svg class="i password-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></span>
+      <button class="btn primary" id="resetSubmit" type="button">Reset Password</button>
+    </div>
+    <button class="btn" id="forgotBack" type="button">Back to Sign-In</button>
+    <small class="msg" id="forgotMsg" role="status"></small>
+  </section>
+</main>
+<script src="/api-config.js"></script>
+<script>
+(function(){
+  var API=window.HD_API_BASE?window.HD_API_BASE.replace(/\/+$/,"")+"/domain":"";
+  var $=function(id){return document.getElementById(id)};
+  var pending=null,requestSent=false;
+  function message(id,text,bad){var n=$(id);n.textContent=text||"";n.className="msg"+(bad?" err":"")}
+  function request(path,body){return fetch(API+path,{method:body?"POST":"GET",credentials:"include",cache:"no-store",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok){var e=new Error(d.error||"Request failed ("+r.status+")");e.status=r.status;throw e}return d})})}
+  function show(which){["discordPanel","passwordPanel","forgotPanel"].forEach(function(id){$(id).hidden=id!==which})}
+  function setBusy(button,busy){button.disabled=busy;button.setAttribute("aria-busy",busy?"true":"false")}
+  function pendingLoading(on){Array.prototype.forEach.call($("passwordPanel").children,function(child){if(child.id!=="pendingSkeleton")child.hidden=on});$("pendingSkeleton").hidden=!on}
+  var EYE_SHOW='<svg class="i password-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+  var EYE_HIDE='<svg class="i password-eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.2A10.7 10.7 0 0112 6c6.5 0 10 6 10 6a15.5 15.5 0 01-4 4.4M6.2 6.2C3.5 8 2 12 2 12s3.5 6 10 6c1.5 0 2.8-.3 4-.8"></path><path d="M9.9 9.9a3 3 0 004.2 4.2"></path></svg>';
+  document.querySelectorAll('input[type="password"]').forEach(function(input){
+    var wrap=input.closest(".password-wrap");
+    if(!wrap){wrap=document.createElement("span");wrap.className="password-wrap";input.parentNode.insertBefore(wrap,input);wrap.appendChild(input)}
+    var toggle=wrap.querySelector("[data-password-toggle]");
+    if(!toggle){toggle=document.createElement("button");toggle.type="button";toggle.className="password-toggle";toggle.setAttribute("data-password-toggle","");toggle.innerHTML=EYE_SHOW;toggle.setAttribute("aria-label","Show password");toggle.setAttribute("aria-pressed","false");toggle.title="Show password";wrap.appendChild(toggle)}
+    toggle.addEventListener("click",function(){var visible=input.type==="password";input.type=visible?"text":"password";toggle.innerHTML=visible?EYE_HIDE:EYE_SHOW;toggle.setAttribute("aria-label",visible?"Hide password":"Show password");toggle.title=visible?"Hide password":"Show password";toggle.setAttribute("aria-pressed",String(visible));input.focus()});
+  });
+  $("guestContinue").onclick=function(){location.href="/home"};
+  $("discordLogin").onclick=function(){if(!API){message("discordMsg","The website API is not configured.",true);return}location.href=API+"/auth/discord"};
+  $("passwordSubmit").onclick=function(){var password=$("newPassword").value,confirm=pending&&pending.mode==="create"?$("confirmPassword").value:password;if(password.length<12){message("passwordMsg","Use a password with at least 12 characters.",true);return}if(password!==confirm){message("passwordMsg","The passwords do not match.",true);return}var b=$("passwordSubmit");setBusy(b,true);message("passwordMsg","Checking your account…",false);request("/auth/complete",{password:password,confirm_password:confirm}).then(function(){location.href="/profile"}).catch(function(e){message("passwordMsg",e.message,true)}).then(function(){setBusy(b,false)})};
+  $("forgotLink").onclick=function(){requestSent=false;$("resetFields").hidden=true;message("forgotMsg","",false);show("forgotPanel")};
+  $("sendCode").onclick=function(){var b=$("sendCode");setBusy(b,true);message("forgotMsg","Requesting a code…",false);request("/auth/password/forgot",{}).then(function(d){requestSent=true;$("resetFields").hidden=false;message("forgotMsg",d.message||"A code was sent to your Discord DMs. It expires in 1 minute.",false)}).catch(function(e){message("forgotMsg",e.message,true)}).then(function(){setBusy(b,false)})};
+  $("resetSubmit").onclick=function(){if(!requestSent){message("forgotMsg","Request a reset code first.",true);return}var code=$("resetCode").value.trim(),password=$("resetPassword").value,confirm=$("resetConfirm").value;if(!/^\d{6}$/.test(code)){message("forgotMsg","Enter the 6-digit code from your Discord DMs.",true);return}if(password.length<12){message("forgotMsg","Use a password with at least 12 characters.",true);return}if(password!==confirm){message("forgotMsg","The passwords do not match.",true);return}var b=$("resetSubmit");setBusy(b,true);message("forgotMsg","Verifying code…",false);request("/auth/password/reset",{code:code,password:password,confirm_password:confirm}).then(function(){location.href="/profile"}).catch(function(e){message("forgotMsg",e.message,true)}).then(function(){setBusy(b,false)})};
+  $("forgotBack").onclick=function(){show("passwordPanel")};
+  $("newPassword").addEventListener("keydown",function(e){if(e.key==="Enter")$("passwordSubmit").click()});
+  var query=new URLSearchParams(location.search),error=query.get("auth_error");
+  var messages={discord_cancelled:"Discord sign-in was cancelled.",invalid_callback:"The Discord sign-in response was incomplete.",state_expired:"The sign-in session expired. Please try again.",oauth_not_configured:"Discord sign-in is not configured on the bot host.",join_failed:"The bot could not add you to the Hunter Domain server. Check its permissions and try again.",oauth_failed:"Discord sign-in failed. Please try again."};
+  if(query.get("auth")==="continue"){
+    show("passwordPanel");pendingLoading(true);message("passwordMsg","Confirming your Discord account…",false);
+    request("/auth/pending").then(function(d){pendingLoading(false);pending=d.user;$("passwordHeading").textContent=pending.mode==="create"?"Create A Password":"Sign-In";$("passwordIntro").textContent=pending.mode==="create"?"Create a password for your Hunter Domain website account.":"Enter your Hunter Domain password to continue.";$("confirmPasswordWrap").hidden=pending.mode!=="create";$("newPassword").autocomplete=pending.mode==="create"?"new-password":"current-password";$("passwordSubmit").textContent=pending.mode==="create"?"Create Account":"Sign In";$("forgotLink").hidden=pending.mode!=="login";message("passwordMsg","Discord account verified: "+pending.display_name,false);history.replaceState(null,"",location.pathname)}).catch(function(e){pendingLoading(false);show("discordPanel");message("discordMsg",e.message,true)})
+  }else{show("discordPanel");if(error)message("discordMsg",messages[error]||"Discord sign-in failed.",true)}
+})();
+</script>
+<script src="/particles.js"></script>
+<script src="/particles-init.js"></script>
+<script src="/specular-buttons.js"></script>
+</body>
+</html>
